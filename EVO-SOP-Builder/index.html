@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>SOP Builder</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>SOP Builder</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
@@ -40,6 +41,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .menu .dd hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 /* SOP strip */
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sophd{display:flex;align-items:center;gap:6px;margin-bottom:4px}.sophd .lbl{margin:0;flex:1}.sopl{background:none;border:0;padding:0 2px;font:inherit;font-size:12px;font-weight:600;color:var(--link);cursor:pointer}.sopl:hover{text-decoration:underline}.sopl:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
 .strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:12px;align-items:end;padding-block:14px 10px}
 .strip>*{min-width:0}
 .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin:0 0 5px}
@@ -50,7 +52,7 @@ textarea.in{resize:vertical;min-height:40px;line-height:1.4}
 .ttl{font-size:18px;font-weight:700}
 .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{background:var(--cyan);color:var(--on-accent);border:1.4px solid var(--cyan);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.sec{background:transparent;color:var(--link);border-color:var(--link)}
+.btn.sec{background:transparent;color:var(--link);border-color:var(--link);margin-top:0;font-size:13px;letter-spacing:normal;text-transform:none}
 .btn.sm{padding:4px 11px;font-size:12px}
 .btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
 .btn.sure{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -121,6 +123,10 @@ svg.edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .elab{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1.4px solid var(--input-bd);border-radius:999px;font-size:11.5px;font-weight:700;padding:2px 9px;white-space:nowrap;cursor:pointer;color:var(--title);max-width:180px;overflow:hidden;text-overflow:ellipsis;z-index:2}
 .elab.ok{border-color:var(--ok);color:var(--ok)}.elab.am{border-color:var(--b-actl);color:var(--warn)}
 .elab.on{outline:2px solid var(--cyan)}
+.abx{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--accbg);border:2px solid var(--b-findl);border-radius:10px;color:var(--link);cursor:pointer;box-shadow:var(--sh);overflow:hidden}
+.abx:hover{border-color:var(--cyan)}.abx.on{outline:3px solid var(--cyan);outline-offset:2px}
+.abx .if{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--b-findl);color:var(--card);border-radius:5px;padding:1px 6px}
+.abx .at{font-size:14px;font-weight:750;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 /* panel = P2A card */
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--sh)}
 .panel{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto}
@@ -202,7 +208,7 @@ pre.out{background:var(--bg);border:1px solid var(--line);border-radius:8px;padd
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const VERSION='4.2',KEY='evosb42:';
+const VERSION='4.3',KEY='evosb42:';
 const store={get(k,d){try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- model: a tree ----------
@@ -276,6 +282,7 @@ function todos(){const s=sop(),T=[];if(!s.when.trim())T.push({id:'when',m:'When 
  return T}
 
 /* ---------- layout ---------- */
+const AEX={down:50,side:176}; // 4.3: room for the answer box at the top of each branch
 const DIM={down:{U:236,find:112,act:92,fin:126,gap:44,head:54,bw:212,bh:70,finh:100,gw:0},side:{U:124,find:262,act:246,fin:282,gap:40,head:62,bw:222,bh:70,finh:100,gw:300}};
 function groupRows(g){let n=0;const r=L=>L.forEach(c=>{n++;c.problems.forEach(p=>r(p.follow))});r(g.checks);return n}
 const groupH=g=>44+groupRows(g)*35+40;
@@ -295,6 +302,7 @@ function layout(s){const dir=s.dir,D=DIM[dir];const items=[];let maxF=0,hasG=fal
  items.forEach(T=>{T.lv=T.kind==='group'?G:T.kind==='end'?AL:(T.kind==='ghost'||T.kind==='goto')&&T.underGroup?AL:T.fd});
  // level extents along the depth axis
  const size=[];for(let i=0;i<=maxF;i++)size[i]=D.find;size[G]=dir==='down'?(hasG?maxGH+40:60):(hasG?D.gw+50:120);size[AL]=D.act;size[FL]=D.fin;
+ const ansLv=new Set(items.filter(T=>T.kind==='question'&&T.o.answers.length).map(T=>T.lv)),EX=AEX[dir];ansLv.forEach(l=>size[l]+=EX); // 4.3: extra room under a question for its answers
  const bandOf=i=>i<=maxF?0:i===G?1:i===AL?2:3;const start=[];let p=D.head+16;
  for(let i=0;i<=FL;i++){if(i>0&&bandOf(i)!==bandOf(i-1))p+=D.gap+(dir==='down'?44:0);start[i]=p;p+=size[i]}
  const depthEnd=p+20;
@@ -303,11 +311,13 @@ function layout(s){const dir=s.dir,D=DIM[dir];const items=[];let maxF=0,hasG=fal
  const units=T=>T.w=Math.max(T.kids.reduce((a,k)=>a+units(k),0),minU(T));units(R);
  const place=(T,st)=>{T.c=st+T.w/2;const sum=T.kids.reduce((a,k)=>a+k.w,0);let x=st+(T.w-sum)/2;T.kids.forEach(k=>{place(k,x);x+=k.w})};place(R,0);
  const pad=dir==='down'?56:76;const breadth=R.w*D.U+pad*2;
- const geo=T=>{const d=start[T.lv],b=pad+T.c*D.U;let w,h;
+ const geo=T=>{const d=start[T.lv],sz=size[T.lv]-(ansLv.has(T.lv)?EX:0),b=pad+T.c*D.U;let w,h;
   if(T.kind==='group'){if(dir==='down'){w=T.w*D.U-28;h=groupH(T.o)}else{w=D.gw;h=Math.max(groupH(T.o),T.w*D.U-24)}}
   else if(T.kind==='ghost'){w=D.bw;h=T.underGroup?58:86}else if(T.kind==='goto'){w=D.bw;h=44}else{w=D.bw;h=D.bh}
-  if(dir==='down')return{x:b-w/2,y:d+(size[T.lv]-h)/2-(T.kind==='group'?0:0),w,h};return{x:d+(size[T.lv]-w)/2,y:b-h/2,w,h}};
+  if(dir==='down')return{x:b-w/2,y:d+(sz-h)/2,w,h};return{x:d+(sz-w)/2,y:b-h/2,w,h}};
  items.forEach(T=>{T.g=geo(T);if(T.kind==='end'){const f={w:dir==='down'?D.bw:D.bw+20,h:D.finh};const d=start[FL],b=pad+T.c*D.U;T.fg=dir==='down'?{x:b-f.w/2,y:d+(size[FL]-f.h)/2,...f}:{x:d+(size[FL]-f.w)/2,y:b-f.h/2,...f}}});
+ items.forEach(T=>{if(!T.ans)return;const pT=items.find(x=>x.o===T.par);if(!pT)return;const pg=pT.g,end=start[pT.lv]+size[pT.lv],b=pad+T.c*D.U;
+  if(dir==='down'){const free=end-(pg.y+pg.h);T.ag={x:b-98,y:pg.y+pg.h+(free-40)/2,w:196,h:40}}else{const free=end-(pg.x+pg.w),w=Math.min(158,free-24);T.ag={x:pg.x+pg.w+(free-w)/2,y:b-20,w,h:40}}});
  const W=dir==='down'?Math.max(breadth,820):depthEnd,H=dir==='down'?depthEnd:Math.max(breadth,420)+D.head;
  const bands=[[0,maxF,'find'],[G,G,'rev'],[AL,AL,'act'],[FL,FL,'fin']].map(([a,z,k])=>({k,a:start[a]-(dir==='down'?44:0)-12,z:start[z]+size[z]+6}));
  return {items,R,W,H,bands,dir,D,pad}}
@@ -322,8 +332,11 @@ function canvasHtml(){const s=sop(),Lt=layout(s),dir=Lt.dir;let svg='',html='';
   html+=`<div class="band ${b.k}" style="${st}"><div class="bh" style="${hs}"><span class="bt">${t}</span><button class="qbtn" data-help="${b.k}" aria-label="What goes in ${t}">?</button><span class="bs">${sub}</span></div></div>`});
  Lt.items.forEach(T=>{const g=T.g;
   if(T.par!==undefined&&T.par!==null){const pT=Lt.items.find(x=>x.o===T.par);if(pT){const pg=pT.g;const e=edgePath(pg,g,dir);const long=T.lv-pT.lv>2&&T.kind!=='ghost';const col=T.tone==='ok'?'var(--ok)':T.tone==='am'?'var(--b-actl)':'var(--mut)';
-    svg+=`<path d="${e.d}" fill="none" stroke="${col}" stroke-width="2" ${long?'stroke-dasharray="3 5"':''} marker-end="url(#ar)"/>`;
-    if(T.label){const on=T.ans&&selSub===T.ans.id?' on':'';html+=`<div class="elab ${T.tone||''}${on}" style="left:${e.lx}px;top:${e.ly}px" data-s="${pT.o.id}" ${T.ans?`data-sub="${T.ans.id}"`:''}>${esc(T.label||'…')}</div>`}}}
+    if(T.ag){const e1=edgePath(pg,T.ag,dir),e2=edgePath(T.ag,g,dir),on=selSub===T.ans.id?' on':'';
+     svg+=`<path d="${e1.d}" fill="none" stroke="var(--b-findl)" stroke-width="2"/><path d="${e2.d}" fill="none" stroke="${col}" stroke-width="2" ${long?'stroke-dasharray="3 5"':''} marker-end="url(#ar)"/>`;
+     const a=T.ag;html+=`<div class="abx${on}" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px" data-s="${pT.o.id}" data-sub="${T.ans.id}" title="Answer: ${esc(T.label||'…')}"><span class="if">If</span><span class="at">${esc(T.label||'New answer')}</span></div>`}
+    else{svg+=`<path d="${e.d}" fill="none" stroke="${col}" stroke-width="2" ${long?'stroke-dasharray="3 5"':''} marker-end="url(#ar)"/>`;
+    if(T.label){const on=T.ans&&selSub===T.ans.id?' on':'';html+=`<div class="elab ${T.tone||''}${on}" style="left:${e.lx}px;top:${e.ly}px" data-s="${pT.o.id}" ${T.ans?`data-sub="${T.ans.id}"`:''}>${esc(T.label||'…')}</div>`}}}}
   const pos=`left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px`,on=o=>o&&selId===o.id&&!selSub?' on':'';
   if(T.kind==='step')html+=`<div class="bx st${on(T.o)}" style="${pos}" data-s="${T.o.id}"><div class="k">Step</div><div class="t">${esc(T.o.name||'Unnamed step')}</div></div>`;
   if(T.kind==='question')html+=`<div class="bx qu${on(T.o)}" style="${pos}" data-s="${T.o.id}"><div class="t">${esc(T.o.question||'New question')}</div>${T.o.detail?`<div class="d">${esc(T.o.detail)}</div>`:''}</div>`;
@@ -342,7 +355,7 @@ function canvasHtml(){const s=sop(),Lt=layout(s),dir=Lt.dir;let svg='',html='';
   qb=`<div class="qbar" style="left:${(g.x+g.w/2)*zoom}px;top:${(g.y+g.h)*zoom+8}px"><span>${lab}</span>${types.map(t=>`<button data-q="${sT.o.id}|${t}">${nm[t]}</button>`).join('')}</div>`}
  return `<div class="cv" id="cv"><div class="cvs" id="cvs" style="width:${Lt.W*zoom}px;height:${Lt.H*zoom}px"><div class="cvi ${dir}" id="cvi" style="width:${Lt.W}px;height:${Lt.H}px;transform:scale(${zoom})">${html.replace(/^/,'')}<svg class="edges" width="${Lt.W}" height="${Lt.H}"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7D8892"/></marker></defs>${svg}</svg></div>${qb}</div></div>`}
 // keep the SVG under the boxes
-function fixLayers(){const i=$('#cvi');if(!i)return;const sv=i.querySelector('svg.edges');const firstBox=i.querySelector('.bx,.elab');if(sv&&firstBox)i.insertBefore(sv,firstBox);const s=sop(),Lt=layout(s);i.style.width=Lt.W+'px';i.style.height=Lt.H+'px';const cv=$('#cv');if(cv){i.parentElement.style.setProperty('--w',Lt.W*zoom+'px')}
+function fixLayers(){const i=$('#cvi');if(!i)return;const sv=i.querySelector('svg.edges');const firstBox=i.querySelector('.bx,.elab,.abx');if(sv&&firstBox)i.insertBefore(sv,firstBox);const s=sop(),Lt=layout(s);i.style.width=Lt.W+'px';i.style.height=Lt.H+'px';const cv=$('#cv');if(cv){i.parentElement.style.setProperty('--w',Lt.W*zoom+'px')}
  const sizer=$('#cvs');if(sizer){sizer.style.width=Lt.W*zoom+'px';sizer.style.height=Lt.H*zoom+'px'}}
 
 /* ---------- panel ---------- */
@@ -382,7 +395,7 @@ function panelHtml(){const r=selId?find(selId):null;
 let selProb=null;
 
 /* ---------- top strip & pages ---------- */
-function topHtml(){const s=sop();return `<div class="strip"><div><label class="lbl" for="ttl">SOP</label><input class="in ttl" id="ttl" data-id="sop" data-k="title" value="${esc(s.title)}"></div>
+function topHtml(){const s=sop();return `<div class="strip"><div><div class="sophd"><label class="lbl" for="ttl">SOP</label><button class="sopl" data-do="mysops" title="Open another SOP or start a new one">Your SOPs ▾</button></div><input class="in ttl" id="ttl" data-id="sop" data-k="title" value="${esc(s.title)}"></div>
  <div><label class="lbl" for="when">When to use <small>the member’s issue, in one line</small></label><input class="in" id="when" data-id="sop" data-k="when" value="${esc(s.when)}" placeholder="A member replies to our non-BC licence email"></div>
  <div class="tools">${tab==='map'?`<div class="seg" style="background:var(--card);border-color:var(--line)" role="group" aria-label="Direction"><button data-dir="down" aria-pressed="${s.dir!=='side'}" style="${s.dir!=='side'?'':'color:var(--mut)'}">⇣ Top to bottom</button><button data-dir="side" aria-pressed="${s.dir==='side'}" style="${s.dir==='side'?'':'color:var(--mut)'}">⇢ Sideways</button></div>
  <div class="zoom"><button data-z="-1" aria-label="Zoom out">−</button><span>${Math.round(zoom*100)}%</span><button data-z="1" aria-label="Zoom in">+</button><button data-z="fit">Fit</button></div>`:''}</div></div>
@@ -394,7 +407,7 @@ function detailsHtml(){const s=sop();return `<div class="two"><div class="card">
  <div class="sec">Tool links</div>${s.links.map((l,i)=>`<div class="row2" style="grid-template-columns:1fr 1.4fr auto;margin-top:6px"><input class="in" data-link="${i}|l" value="${esc(l.l)}" placeholder="Name"><input class="in" data-link="${i}|u" value="${esc(l.u)}" placeholder="https://…"><button class="btn danger sm" data-do="dell" data-id="${i}">×</button></div>`).join('')}<div class="acts"><button class="btn sec sm" data-do="addl">+ Add link</button></div>
  <div class="sec">Watch out for</div><div class="muted">The 2 to 4 mistakes that cost the most.</div><ul class="watch">${s.watch.map((w,i)=>`<li><textarea class="in" rows="2" data-watch="${i}">${esc(w)}</textarea><button class="btn danger sm" data-do="delw" data-id="${i}">×</button></li>`).join('')}</ul><div class="acts"><button class="btn sec sm" data-do="addw">+ Add</button></div></div>
  <div class="card"><span class="lbl">Sent with the file</span><div class="muted">Shows in P2A when an admin imports it.</div><div class="row2"><div>${F('meta','name',s.meta.name,'Your name','')}</div><div>${F('meta','role',s.meta.role,'Your role','Team lead')}</div></div>${F('meta','notes',s.meta.notes,'Notes for the admin','',3)}
- <div class="sec">This SOP on this device</div><div class="muted">Saved in this browser only. Download the file to keep or share it.</div><div class="acts"><button class="btn sec" data-do="dup">Make a copy</button><button class="btn danger" data-do="delsop">Delete this SOP</button></div></div></div>`}
+ <div class="sec">This SOP on this device</div><div class="muted">Saved in this browser only. Download the file to keep or share it, or to import it into P2A or the Agent card.</div><div class="acts"><button class="btn" data-do="dlsop">⤓ Download SOP file</button><button class="btn sec" data-do="dup">Make a copy</button><button class="btn danger" data-do="delsop">Delete this SOP</button></div></div></div>`}
 function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab?'true':'false'));
  $('#top').innerHTML=topHtml();
  if(tab==='map'){const p=panelHtml()||'';$('#main').innerHTML=`<div class="work"><div>${canvasHtml()}</div>${p}</div>`;fixLayers()}else $('#main').innerHTML=detailsHtml();
@@ -420,7 +433,7 @@ document.addEventListener('input',e=>{const el=e.target;
   save();clearTimeout(drawT);drawT=setTimeout(redraw,140);return}
  if(el.dataset.watch!=null){sop().watch[+el.dataset.watch]=el.value;save();return}
  if(el.dataset.link){const [i,k]=el.dataset.link.split('|');sop().links[+i][k]=el.value;save();return}});
-document.addEventListener('change',e=>{const el=e.target;if(el.tagName==='SELECT'&&el.dataset.id){setField(el.dataset.id,el.dataset.k,el.value);save();render()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='sopPick'){if(el.value){cur=el.value;selId=null;lastSnap=JSON.stringify(sop());store.set('cur',cur);tab='map';render();fitZoom()}return}if(el.tagName==='SELECT'&&el.dataset.id){setField(el.dataset.id,el.dataset.k,el.value);save();render()}});
 document.addEventListener('keydown',e=>{const el=e.target;
  if(e.key==='Enter'&&!e.shiftKey&&(el.dataset.addck||el.dataset.addprob)){e.preventDefault();const txt=el.value.trim();if(!txt)return;
   if(el.dataset.addck){const r=find(el.dataset.addck);if(!r)return;const added=txt.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>C({name:x}));r.o.checks.push(...added);save();const inPanel=!!el.closest('#panel');if(!inPanel){selId=r.o.id;selSub=added[added.length-1].id}render();const ne=document.querySelector(inPanel?'#panel [data-addck]':`#cvi [data-addck="${r.o.id}"]`);if(ne)ne.focus({preventScroll:true});return}
@@ -463,6 +476,9 @@ document.addEventListener('click',e=>{const dd=$('#dd');if(!e.target.closest('.m
   if(removeObj(r)){if(selId===id)selId=null;if(selSub===id)selSub=null;selProb=null;save();render();toast('Removed. Undo brings it back.')}return}
  if(d==='addl'){s.links.push({l:'',u:''});save();render();return}if(d==='dell'){s.links.splice(+id,1);save();render();return}
  if(d==='addw'){s.watch.push('');save();render();return}if(d==='delw'){s.watch.splice(+id,1);save();render();return}
+ if(d==='newsop'){addSop(blank(),true);return}
+ if(d==='dlsop'){dlDlg();return}
+ if(d==='mysops'){sopsDlg();return}
  if(d==='dup'){const c=JSON.parse(JSON.stringify(s));c.id=uid();c.title=s.title+' (copy)';S.unshift(c);cur=c.id;lastSnap=JSON.stringify(c);store.set('sops',S);store.set('cur',cur);render();toast('Copy made');return}
  if(d==='delsop'){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Sure? Delete it';setTimeout(()=>{if(t.isConnected){t.classList.remove('sure');t.textContent='Delete this SOP'}},3500);return}
   undo.push({id:s.id,j:JSON.stringify(s),restore:true});S=S.filter(x=>x.id!==s.id);if(!S.length)S=[blank()];cur=S[0].id;lastSnap=JSON.stringify(sop());store.set('sops',S);store.set('cur',cur);tab='map';selId=null;render();toast('Deleted. Undo brings it back.');return}});
