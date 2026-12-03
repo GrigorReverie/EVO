@@ -30,6 +30,10 @@ a.go{display:block;text-align:center;background:var(--cyan-dk);color:#fff;text-d
 .bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt{background:var(--soft);border-radius:4px;height:14px;overflow:hidden}.bt i{display:block;height:100%;background:var(--cyan-dk);border-radius:4px}
 .bv{color:var(--mut);text-align:right}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.use{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.use b{font-size:15px}.use p{margin:4px 0 0;font-size:14px}
+.ben{color:var(--ink)}.ben span{color:var(--ok);font-weight:650}
 h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -96,7 +100,11 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 </div></details>
 
 
-<details open><summary>AI in action: refill receipt review <span class="min">images</span></summary><div class="b">
+
+
+<details open><summary>What I already use AI for <span class="min">outside P2A</span></summary><div class="b">
+
+<div class="uses"><div class="use"><b>Fuel receipt reader</b><p>Reads refill receipt images: date and time, fuel-only amount, litres, price and plate. Checks the maths, pairs pre-auth holds with final receipts, and builds a copy-ready summary.</p><p class="ben"><span>Benefit:</span> faster refill reviews. I check what AI flags instead of reading every image line by line, and the summary is ready to paste.</p></div><div class="use"><b>Batch back-office helper</b><p>Works through a list of accounts one at a time: copies each account link, copies the ticket template, and marks each one done.</p><p class="ben"><span>Benefit:</span> No lost place in a long list, no retyping the ticket, and a running count of what's left.</p></div><div class="use"><b>SQL helper</b><p>Writes and fixes database queries from a plain-English request, then explains what the query does.</p><p class="ben"><span>Benefit:</span> I can pull the data I need myself instead of waiting, and I learn SQL as I go.</p></div><div class="use"><b>Email template export</b><p>Decoded our Confluence email templates (hidden inside mailto links) into one readable file each, sorted by category.</p><p class="ben"><span>Benefit:</span> The whole template library became searchable and reusable in minutes instead of opening each link.</p></div><div class="use"><b>Support links and tools list</b><p>Pulled the support tools and Confluence links into one reference page.</p><p class="ben"><span>Benefit:</span> One place to find the right tool instead of hunting through pages.</p></div><div class="use"><b>Registration rules facts sheet</b><p>Compared Confluence pages on registration and found where they disagree.</p><p class="ben"><span>Benefit:</span> Found 14 conflicting rules; settling them means everyone answers the same way.</p></div></div><details class="sub" style="margin-top:10px"><summary>See how the fuel receipt reader works</summary><div class="b">
 <p style="margin:4px 0 10px">A tool I built: paste refill receipt screenshots, and AI reads each one and lays it out ready to check. A person still makes the call; AI does the reading.</p>
 <div class="stats" style="margin-bottom:12px">
   <div class="stat"><div class="n" style="font-size:20px">Reads</div><div class="l">Date and time, fuel-only amount (skips coffee, car washes, holds), litres, price, plate</div></div>
@@ -120,9 +128,7 @@ Amount: 75.65
 TOTAL: 133.70</pre>
 <div class="note">Example with made-up receipts. What it shows: AI handles the slow part (reading every image and spotting holds and extras), so the review becomes "check what AI flagged". It also learns from corrections: fix a misread and it saves a rule for next time.</div>
 </div></details>
-
-<details open><summary>What I already use AI for <span class="min">at work</span></summary><div class="b">
-<p class="q">Speeding up daily work</p><ul><li><b>Refill receipt review</b>: reads receipt images, checks the maths, formats a summary</li><li><b>Batch back-office helper</b>: works through a list of accounts one by one, copies each link and the ticket template, tracks what is done</li><li><b>SQL helper</b>: writes and fixes database queries, with a short explanation each time</li></ul><p class="q">Turning messy knowledge into something usable</p><ul><li><b>Email template export</b>: decoded the Confluence email templates into one readable file each, by category</li><li><b>Registration rules facts sheet</b>: found and settled 14 conflicts between Confluence pages</li><li><b>Confluence map + Rovo prompts</b>: maps support pages and spots stale or conflicting ones</li><li><b>SOP dictation</b>: speak an SOP, AI turns it into steps</li></ul><p class="q">Measuring and testing</p><ul><li><b>Case timer</b>: old way vs new way timings</li><li><b>Mailbox scan with Copilot</b>: the email numbers above</li><li><b>AI test member</b>: writes test cases with answer keys</li></ul><div class="note">All built with free tools in my own time. No member personal data goes into AI.</div>
+<div class="note">All built with free tools in my own time. No member personal data goes into AI.</div>
 </div></details>
 
 <details open><summary>P2A: the tools, results and Q&amp;A <span class="min">demo</span></summary><div class="b">
@@ -196,7 +202,7 @@ TOTAL: 133.70</pre>
 <details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
 <ol>
 <li><b>What can we use AI for?</b> <span class="min">5 min</span>: the ideas list, then the three picks.</li>
-<li><b>AI in action</b> <span class="min">3 min</span>: Copilot read a month of my sent mail in minutes (about 2/3 is licence, eligibility and registration; 1 in 10 members write back), and the refill receipt review reads images for us.</li>
+<li><b>AI in action</b> <span class="min">3 min</span>: Copilot read a month of my sent mail in minutes (about 2/3 is licence, eligibility and registration; 1 in 10 members write back). Then what I already use AI for, starting with the fuel receipt reader.</li>
 <li><b>Demo case 1: Visitor</b> <span class="min">2 min</span>: paste the summary, the SOP is picked, tick the answers, copy the reply, copy the ticket (no end date, status PENDING).</li>
 <li><b>Demo case 2: Student with study permit</b> <span class="min">3 min</span>: exemption ticket with Reason Student and the end date filled in as YYYY-MM-DD.</li>
 <li><b>The numbers</b> <span class="min">1 min</span>: the headline, with the old-way 2:30 as context.</li>
