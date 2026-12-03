@@ -1,120 +1,128 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>
-<title>Chris Test Emails 1.0</title>
+<title>Chris Test Emails 1.1</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE work, a test bench shown to colleagues
-   IDEA an inbox: a queue of ready cases on the left, the open email on the right, the answer key folded under it
-   PICTURE the generated email itself, drawn as a real mail message with header, attachments and body
-   COLOUR white ground, ink #101418, warm yellow #ffd84a only behind the key, slate neutrals
-   TYPE Manrope + IBM Plex Mono for headers and tickets
-   LAYOUT laptop: controls across the top, cases 300px left, email right; phone: controls, email, cases */
+/* Evo look, matched to the P2A design tokens (tokens.json + P2A-design-system.md):
+   cyan #5BC2E7 = act here (button fill, focus, selected) with dark text on it; link blue #0A6490; nav #0D131A;
+   green / amber only for status. Inter. Centred column, max 1040px, one 16px grid for every edge. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#101418);--panel:light-dark(#f4f5f7,#171d23);--ink:light-dark(#101418,#e9edf1);--muted:light-dark(#56616d,#9ba7b3);
---line:light-dark(#d9dee4,#2a333c);--key:light-dark(#ffd84a,#ffd84a);--keyink:#101418;--keysoft:light-dark(#fff6cc,#2e2a14);
---ok:light-dark(#17724a,#6fd3a2);--warn:light-dark(#8a5a00,#f0b65a);--btn:light-dark(#101418,#e9edf1);--btnink:light-dark(#ffffff,#101418)}
+--accent:#5BC2E7;--on-accent:#0D131A;--nav:#0D131A;
+--bg:light-dark(#F7F9FB,#131B24);--card:light-dark(#FFFFFF,#1A242F);--sunk:light-dark(#F1F5F9,#16202A);
+--title:light-dark(#1A202C,#E6EDF3);--ink:light-dark(#1D2633,#B8C4D0);--mut:light-dark(#4A5568,#8A99AA);
+--line:light-dark(#E2E8F0,#2A3644);--inbd:light-dark(#7A8899,#6B7785);--inbg:light-dark(#FFFFFF,#0F161D);
+--link:light-dark(#0A6490,#5BC2E7);--ok:light-dark(#1F7A4A,#59C98B);--warn:light-dark(#8A5A00,#E8B855);
+--soft:light-dark(#E6F6FC,#15303D);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;margin:0;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding-block:24px 56px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
-.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
-.fake{font-size:13px;color:var(--muted)}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px;align-items:end}
-.ctl{display:flex;flex-direction:column;gap:4px}
-.ctl label,.lbl{font-size:13px;font-weight:700;color:var(--muted)}
-select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.slider{grid-column:span 2}
-@media(max-width:560px){.slider{grid-column:auto}}
-input[type=range]{width:100%;accent-color:var(--ink);height:28px}
-.stops{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.stops b{color:var(--ink)}
-.lvl{font-size:13px;color:var(--ink);min-height:1.4em}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:8px 6px;border:0;background:var(--bg);color:var(--muted);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.bar{background:var(--nav);color:#E6EDF3;border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.mark{font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--accent);line-height:1}
+.bar h1{font-size:18px;font-weight:650;margin:0;line-height:1.2;color:#fff}
+.bar .tag{font-size:13px;color:#9AA9B8;margin-left:auto}
+.intro{margin:0;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px;align-items:start}
+.span2{grid-column:span 2}
+@media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.span2{grid-column:1/-1}}
+@media(max-width:480px){.controls{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label,.lbl{font-size:13px;font-weight:600;color:var(--title);line-height:20px}
+select{font:inherit;font-size:16px;height:42px;padding:0 10px;border:1px solid var(--inbd);border-radius:8px;background:var(--inbg);color:var(--ink);width:100%}
+.range{height:42px;display:flex;align-items:center}
+input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
+.stops{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:-4px}
+.lvl{font-size:13px;color:var(--ink)}
+.act{display:flex;gap:8px}
+.seg{display:flex;border:1px solid var(--inbd);border-radius:8px;overflow:hidden;height:42px}
+.seg button{flex:1;font:inherit;font-size:14px;font-weight:600;border:0;background:var(--inbg);color:var(--mut);cursor:pointer}
+.seg button+button{border-left:1px solid var(--inbd)}
+.seg button[aria-pressed=true]{background:var(--nav);color:#fff}
 .seg button:disabled{opacity:.45;cursor:not-allowed}
-.btn{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:9px 16px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;min-height:44px}
-.btn.ghost{background:var(--bg);color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.5;cursor:wait}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
-.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.cases{order:2}}
-.cases h2,.main h2{font-size:18px;margin:0 0 8px}
-.list{display:flex;flex-direction:column;gap:4px}
-.case{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;padding:9px 10px;border-radius:10px;border:1px solid transparent;cursor:pointer}
-.case:hover{background:var(--panel)}
-.case[aria-current=true]{background:var(--panel);border-color:var(--line)}
-.case:focus-visible{outline:2px solid var(--warn)}
-.case .n{font:500 13px "IBM Plex Mono",monospace;color:var(--muted);padding-top:3px}
-.case .t{font-weight:700;line-height:1.3}
-.case .m{grid-column:2;font-size:13px;color:var(--muted)}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px}
-.l1,.l2{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;height:42px;padding:0 16px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--link);border-color:var(--inbd)}
+.btn:disabled{opacity:.5;cursor:default}
+#go{width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.case:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.cases{order:2}}
+.cases{padding:16px 8px 8px}
+.cases h2{font-size:15px;font-weight:650;color:var(--title);margin:0 8px 8px}
+.list{display:flex;flex-direction:column;gap:2px}
+.case{all:unset;box-sizing:border-box;display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;padding:8px;border-radius:8px;border-left:3px solid transparent;cursor:pointer}
+.case:hover{background:var(--sunk)}
+.case[aria-current=true]{background:var(--soft);border-left-color:var(--accent)}
+.case .n{font:500 12px/20px var(--mono);color:var(--mut)}
+.case .t{font-weight:600;color:var(--title);line-height:20px}
+.case .m{grid-column:2;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;line-height:16px}
+.l1,.l2{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
 .l3{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
-.l4,.l5{color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
-.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
-.hdr{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 16px;font:400 13px/1.7 "IBM Plex Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
-.hdr b{color:var(--ink);font-weight:500}
-.subj{font:700 20px/1.3 Manrope,sans-serif;color:var(--ink);margin-bottom:4px}
-.body{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Manrope,sans-serif;min-height:180px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.toast{font-size:14px;color:var(--ok)}
-.note{font-size:14px;color:var(--muted);margin:0}
-.err{color:var(--warn)}
-details.key{margin-top:6px;border-radius:12px;background:var(--keysoft);border:1px solid color-mix(in srgb,var(--key) 60%,var(--line))}
-details.key>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
-details.key>summary::after{content:"Show";font-weight:700;font-size:14px;color:var(--muted)}
+.l4,.l5{color:var(--title);background:color-mix(in srgb,var(--title) 10%,transparent)}
+.main{display:flex;flex-direction:column;gap:12px}
+.mail{overflow:hidden}
+.hdr{background:var(--sunk);border-bottom:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 12px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.hdr .h{color:var(--mut)}
+.subj{grid-column:1/-1;font-size:18px;font-weight:650;color:var(--title);line-height:1.3;margin-bottom:6px}
+.body{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);min-height:160px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toast{font-size:13px;color:var(--ok);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin:0}
+.err{color:var(--warn);font-weight:600}
+details.key{overflow:hidden}
+details.key>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:650;color:var(--title);display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.key>summary::-webkit-details-marker{display:none}
+details.key>summary::after{content:"Show";font-weight:600;font-size:13px;color:var(--link)}
 details.key[open]>summary::after{content:"Hide"}
-.krows{padding:0 16px 16px;display:grid;gap:12px}
-.kr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px}
+details.key[open]>summary{border-bottom:1px solid var(--line)}
+.krows{padding:16px;display:grid;gap:14px}
+.kr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 16px}
 @media(max-width:560px){.kr{grid-template-columns:minmax(0,1fr)}}
-.kr .k{font-size:13px;font-weight:800;color:var(--muted);padding-top:2px}
+.kr .k{font-size:13px;font-weight:600;color:var(--mut)}
 .kr ul{margin:0;padding-left:18px}
-.kr pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 "IBM Plex Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.hl{background:var(--key);color:var(--keyink);font-weight:800;border-radius:4px;padding:0 6px}
-.kr details summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.kr pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.hl{background:var(--soft);color:var(--title);font-weight:600;border-radius:4px;padding:1px 6px}
+.kr details summary{cursor:pointer;font-size:13px;color:var(--link)}
 .kr details pre{margin-top:6px}
-.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.empty{padding:40px 16px;text-align:center;color:var(--mut)}
 </style>
 
 <div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Chris</h1>
-      <p class="sub">An AI test member who writes support emails for P2A. Pick a ready case or generate one, copy it into P2A, then open the answer key to check what P2A did.</p>
-    </div>
-    <div class="fake">All names, emails and numbers are made up (example.com, 604-555-01xx).</div>
-  </div>
+  <header class="bar">
+    <span class="mark">EVO</span>
+    <h1>Chris · test member emails</h1>
+    <span class="tag">For P2A testing. All details are made up.</span>
+  </header>
+  <p class="intro">Pick a ready case or generate one, copy it into P2A, then open the answer key to check what P2A did. Names use example.com and 604-555-01xx.</p>
 
-  <form class="controls" id="f" autocomplete="off">
+  <form class="controls card" id="f" autocomplete="off">
     <div class="ctl"><label for="sop">Topic (card SOP)</label>
       <select id="sop"><option value="">Any SOP</option></select></div>
     <div class="ctl"><label for="sit">Situation</label>
       <select id="sit"></select></div>
-    <div class="ctl slider"><label for="lv">Simple to complex</label>
-      <input type="range" id="lv" min="1" max="5" step="1" value="2" aria-describedby="lvd">
-      <div class="stops"><span>Simple</span><span>Complex</span></div>
-      <div class="lvl" id="lvd"></div></div>
     <div class="ctl"><label for="tone">Tone</label>
       <select id="tone"><option value="auto">Match the slider</option><option value="polite">Polite</option><option value="confused">Confused</option><option value="frustrated">Frustrated</option><option value="angry">Angry</option></select></div>
+    <div class="ctl span2"><label for="lv">Simple to complex</label>
+      <div class="range"><input type="range" id="lv" min="1" max="5" step="1" value="2" aria-describedby="lvd"></div>
+      <div class="stops"><span>Simple</span><span>Complex</span></div>
+      <div class="lvl" id="lvd"></div></div>
     <div class="ctl"><span class="lbl" id="wl">Writer</span>
       <div class="seg" role="group" aria-labelledby="wl">
         <button type="button" id="wTpl" aria-pressed="true">Built in</button>
         <button type="button" id="wAi" aria-pressed="false" disabled title="Works when opened on claude.ai">Claude</button>
-      </div></div>
-    <div class="ctl"><button class="btn" id="go" type="submit">Generate email</button></div>
+      </div>
+      <button class="btn" id="go" type="submit">Generate email</button></div>
   </form>
 
   <div class="grid">
-    <aside class="cases">
+    <aside class="cases card">
       <h2>10 ready cases</h2>
       <div class="list" id="list"></div>
     </aside>
     <main class="main">
-      <div class="mail" id="mail"><div class="empty">Pick a ready case or press Generate.</div></div>
+      <div class="mail card" id="mail"><div class="empty">Pick a ready case or press Generate.</div></div>
       <div class="tools">
         <button class="btn" type="button" id="cp" disabled>Copy email</button>
         <button class="btn ghost" type="button" id="cpb" disabled>Copy body only</button>
@@ -122,7 +130,7 @@ details.key[open]>summary::after{content:"Hide"}
         <span class="toast" id="toast" role="status"></span>
       </div>
       <p class="note" id="wnote"></p>
-      <details class="key" id="key" hidden><summary>Answer key</summary><div class="krows" id="krows"></div></details>
+      <details class="key card" id="key" hidden><summary>Answer key</summary><div class="krows" id="krows"></div></details>
     </main>
   </div>
 </div>
@@ -150,7 +158,7 @@ const TONE = {
 const SUBJ = {'Account approval: driving record':['Account approval','Driving record','When will my account be approved?','Re: Your Evo application'],
  'Reply to non-BC licence email':['RE: Your Evo account – non-BC licence','Re: Account suspended',"RE: Driver's licence update required"]};
 const PRIOR_N = "Hi Chris,\n\nOur records show the driver's licence on your Evo account was not issued in BC. Out-of-province licences are only valid in BC for 90 days after you move here.\n\nPlease reply to this email to let us know if you are a visitor, a full-time student at a BC school, here on a work permit, or have switched to a BC licence.\n\nYour account will be suspended until we hear from you.\n\nThanks,\nEvo Car Share";
-const prior = sop => sop.startsWith('Account') ? (TPLS['Pending account'] || '').replace(/^Hi ,/, 'Hi Chris,') : PRIOR_N;
+const prior = sop => sop.startsWith('Account') ? (TPLS['Pending account'] || '').replace(/^Hi ,/, 'Hi Chris,').replace(/\[(https?:[^\]]+)\]\(\1\)/g, '$1') : PRIOR_N;
 
 // ---------- ready cases (hand written) ----------
 const CASES = [
@@ -195,7 +203,7 @@ fillSits();
 $('sop').onchange = fillSits;
 const showLv = () => { $('lvd').textContent = $('lv').value + ' of 5: ' + LEVELS[$('lv').value]; };
 $('lv').oninput = showLv; showLv();
-$('list').innerHTML = CASES.map((c, i) => `<button class="case" type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(c.t)}</span><span class="m"><span class="pill l${c.lv}">Level ${c.lv}</span>${esc(byId[c.sits[0]].sop.split(':')[0])}</span></button>`).join('');
+$('list').innerHTML = CASES.map((c, i) => `<button class="case" type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(c.t)}</span><span class="m"><span class="pill l${c.lv}">Level ${c.lv}</span>${byId[c.sits[0]].sop.startsWith('Account') ? 'Account approval' : 'Non-BC reply'}</span></button>`).join('');
 $('list').onclick = e => { const b = e.target.closest('.case'); if (b) openCase(+b.dataset.i); };
 
 // ---------- helpers ----------
@@ -256,7 +264,7 @@ Reply with only JSON: {"subject": "...", "body": "...", "side": "the off-topic q
 
 // ---------- render ----------
 function renderMail(m){
-  $('mail').innerHTML = `<div class="hdr"><div class="subj">${esc(m.subj)}</div><div><b>From</b> ${esc(m.who.name)} &lt;${esc(m.who.email)}&gt;</div><div><b>To</b> Evo Car Share Support</div><div><b>Sent</b> ${esc(m.sent)}</div>${m.att ? `<div><b>Attachments</b> ${esc(m.att)}</div>` : ''}</div><pre class="body" id="bodytext">${esc(m.body)}</pre>`;
+  $('mail').innerHTML = `<div class="hdr"><div class="subj">${esc(m.subj)}</div><span class="h">From</span><span>${esc(m.who.name)} &lt;${esc(m.who.email)}&gt;</span><span class="h">To</span><span>Evo Car Share Support</span><span class="h">Sent</span><span>${esc(m.sent)}</span>${m.att ? `<span class="h">Attachments</span><span>${esc(m.att)}</span>` : ''}</div><pre class="body" id="bodytext">${esc(m.body)}</pre>`;
   $('cp').disabled = $('cpb').disabled = false;
 }
 function mailText(m){ return `From: ${m.who.name} <${m.who.email}>\nSent: ${m.sent}\nTo: Evo Car Share Support\nSubject: ${m.subj}` + (m.att ? `\nAttachments: ${m.att}` : '') + '\n\n' + m.body; }
