@@ -34,6 +34,10 @@ a.go{display:block;text-align:center;background:var(--cyan-dk);color:#fff;text-d
 .use{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .use b{font-size:15px}.use p{margin:4px 0 0;font-size:14px}
 .ben{color:var(--ink)}.ben span{color:var(--ok);font-weight:650}
+.flow{display:grid;gap:8px}
+.fs{display:flex;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.fs .fn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cyan-dk);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.fs b{font-size:15px}.fs p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -181,7 +185,25 @@ TOTAL: 133.70</pre>
   <div class="stat"><div class="n">25/25</div><div class="l">Test cases pass</div></div>
 </div>
 <div class="note">Context: the old way, 20 timed registration and driving record emails averaged <b>2:30</b> (quick approvals 1:16, complex 3:10). Different case types, so not a direct before/after; a pilot would time the same emails both ways.</div>
-<div style="display:grid;gap:10px;margin-top:14px"><details class="sub"><summary>Talking points by audience</summary><div class="b">
+<div style="display:grid;gap:10px;margin-top:14px"><details class="sub"><summary>SOP library: where the bottleneck is</summary><div class="b">
+<div class="stats" style="margin:8px 0 10px">
+  <div class="stat"><div class="n">108</div><div class="l">SOPs in the library (112 listed, 4 merged into 1)</div></div>
+  <div class="stat"><div class="n" style="color:var(--warn)">2</div><div class="l">live in P2A Cards today (account approval, Non-BC licence)</div></div>
+  <div class="stat"><div class="n">81</div><div class="l">are front-line SOPs; 22 back office or leadership, 9 support tools</div></div>
+</div>
+<div class="bt" style="height:16px;margin-bottom:4px"><i style="width:2%"></i></div>
+<p style="margin:0 0 12px;font-size:13px;color:var(--mut)">2 of 108 done, about 2%</p>
+<p class="q">My process today, per SOP</p>
+<div class="flow"><div class="fs"><span class="fn">1</span><div><b>Find the right page</b><p>Confluence mixes old Word imports, newer pages, retired and live, call centre, admin and claims. About 13 pages Rovo could not open.</p></div></div><div class="fs"><span class="fn">2</span><div><b>Extract with Rovo</b><p>Run a prompt at work, refine it over several rounds. Answers run 13,000 to 45,000 characters per SOP.</p></div></div><div class="fs"><span class="fn">3</span><div><b>Settle conflicts</b><p>Pages disagree: 5 conflicts on driving records, 14 on registration, 4 on eligibility. No clear owner to decide.</p></div></div><div class="fs"><span class="fn">4</span><div><b>Shape it</b><p>Turn long text into 5 to 7 checks with answers in the SOP Builder. Templates are only names in Confluence, so each one is matched by hand.</p></div></div><div class="fs"><span class="fn">5</span><div><b>Load and test</b><p>Export to P2A Cards, run real cases, fix what breaks. The Non-BC SOP took 2 days of real cases and fixes to get right.</p></div></div></div>
+<p class="q">The bottleneck</p>
+<ul>
+<li><b>Content, not the tool.</b> P2A Cards works; turning Confluence into clean SOPs is the slow part.</li>
+<li><b>Conflicts need a decision-maker.</b> I find them, but I can't settle them alone.</li>
+<li><b>Rovo is at work, building is after hours.</b> Each step means copying between the two, in my own time.</li>
+<li><b>One person.</b> At this pace, even the top 10 topics are a long road.</li>
+</ul>
+<div class="note">What would unblock it: SOP owners who settle conflicts, time during work to extract and test, and starting with the 10 highest-volume topics instead of all 108.</div>
+</div></details><details class="sub"><summary>Talking points by audience</summary><div class="b">
 <p class="q">AI and tools angle</p>
 <ul><li>No member data goes into AI. The card is plain page logic; Copilot only polishes the reply.</li><li>It follows Confluence and flags where pages disagree.</li><li>Built with free tools; code stays in one place and can be hosted for the team.</li></ul>
 <p class="q">Team and operations angle</p>
