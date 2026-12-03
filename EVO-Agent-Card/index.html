@@ -626,7 +626,7 @@ function sopRow(c, s, sug) { const pinned = getPins().includes(s.id), inCase = c
 function sopList(c, q) {
   q = String(q || '').trim(); const m = (c.msg + ' ' + q).toLowerCase(), sc = s => sopScore(s, m);
   if (q) { const L = SOPS.filter(s => (s.title + ' ' + (s.tags || '') + ' ' + (s.when || '')).toLowerCase().includes(q.toLowerCase())).sort((a, b) => sc(b) - sc(a));
-    return L.map(s => sopRow(c, s, c.msg && sc(s) >= 3)).join('') || '<div class="muted">No SOP matches. Build one in the <a href="https://claude.ai/artifact/AuEEb61yAp9Yb7QJrq8B29" target="_blank" rel="noopener">SOP Builder</a>.</div>'; }
+    return L.map(s => sopRow(c, s, c.msg && sc(s) >= 3)).join('') || '<div class="muted">No SOP matches. Build one in the <a href="../EVO-SOP-Builder/" target="_blank" rel="noopener">SOP Builder</a>.</div>'; }
   const pins = getPins(), rec = ls.get('recent', []).filter(id => !pins.includes(id) && SOPS.some(s => s.id === id)).slice(0, 3);
   let h = '';
   if (pins.length) h += `<div class="plab"><svg class="pi" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 14v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Pinned</div>` + pins.map(id => sopRow(c, sopById(id))).join('');
@@ -640,7 +640,7 @@ function sopStat(c, sp) {
   return `<small class="${pt.ready ? 'state ' + (pt.tone === 'ok' ? 'ok' : 'pb') : 'muted'}">${esc(stat)}</small>`;
 }
 function pickerHtml(c, open) {
-  const nomatch = open && (c.msg || '').trim() && !SOPS.some(s => sopScore(s, c.msg) >= 3) ? '<div class="hint">No SOP clearly fits this message. Search, or build one in the <a href="https://claude.ai/artifact/AuEEb61yAp9Yb7QJrq8B29" target="_blank" rel="noopener">SOP Builder</a>.</div>' : '';
+  const nomatch = open && (c.msg || '').trim() && !SOPS.some(s => sopScore(s, c.msg) >= 3) ? '<div class="hint">No SOP clearly fits this message. Search, or build one in the <a href="../EVO-SOP-Builder/" target="_blank" rel="noopener">SOP Builder</a>.</div>' : '';
   return `<div class="sopick ${open ? '' : 'hidebox'} ${c.pickOpen || c.sopq ? 'open' : ''}" data-pick><input class="srch" id="sopq" autocomplete="off" placeholder="${open ? 'Search SOPs' : 'Search to add another SOP'}" value="${esc(c.sopq || '')}"><div id="sopres" class="sopdd">${nomatch}${sopList(c, c.sopq || '')}</div></div>`;
 }
 function renderBar(c, o) {

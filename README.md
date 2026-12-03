@@ -7,6 +7,11 @@ Tools for the Evo member support team. Live at **https://grigorreverie.github.io
 | EVO P2A (live) | `EVO-P2A/` | https://grigorreverie.github.io/EVO/EVO-P2A/ |
 | EVO P2A Preview | `EVO-P2A-Preview/` | https://grigorreverie.github.io/EVO/EVO-P2A-Preview/ |
 | EVO SOP Builder (stand-alone) | `EVO-SOP-Builder/` | https://grigorreverie.github.io/EVO/EVO-SOP-Builder/ |
+| P2A Demo Hub | `EVO-Demo/` | https://grigorreverie.github.io/EVO/EVO-Demo/ |
+| P2A Agent card | `EVO-Agent-Card/` | https://grigorreverie.github.io/EVO/EVO-Agent-Card/ |
+| P2A Cards (test) | `EVO-P2A-Cards/` | https://grigorreverie.github.io/EVO/EVO-P2A-Cards/ |
+| P2A Cards SOP Builder (test) | `EVO-Cards-SOP-Builder/` | https://grigorreverie.github.io/EVO/EVO-Cards-SOP-Builder/ |
+| P2A Assets Tracker (test) | `EVO-Assets-Tracker/` | https://grigorreverie.github.io/EVO/EVO-Assets-Tracker/ |
 
 ## EVO P2A
 - **Sign in first.** Agents sign in with the name and password the admin gave them (Settings → Agents). The admin uses **Admin sign in** with a GitHub token that can write to the private `EVO-admin` repo.

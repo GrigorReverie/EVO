@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2A Demo Hub</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1b26'/%3E%3Cpath d='M16 6l9 10-9 10-9-10z' fill='%235BC2E7'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#1f2933;--mut:#5f6b76;--line:#dde3e8;--cyan:#5BC2E7;--cyan-dk:#2f8fb5;--nav:#0d1b26;--ok:#1f8a4c;--warn:#b26b00;--soft:#eef7fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161d;--card:#16212b;--ink:#e6edf3;--mut:#9aa7b2;--line:#26333f;--cyan-dk:#7fd0ee;--ok:#4cc47f;--warn:#f0a840;--soft:#132a36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--nav);color:#fff;padding:18px 16px}
+header .in{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:20px;letter-spacing:.04em}header p{margin:4px 0 0;color:#b9c6d1;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:14px}
+.launch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+a.tool{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+a.tool:hover{border-color:var(--cyan)}
+a.tool b{display:block;font-size:16px}a.tool span{color:var(--mut);font-size:13px}
+a.tool.test{border-left-color:var(--warn)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--cyan-dk);margin-left:6px;vertical-align:2px}
+.tag.t{color:var(--warn)}
+h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .n{font-size:28px;font-weight:750;line-height:1.1}.stat .n small{font-size:15px;color:var(--mut);font-weight:500}
+.stat .l{color:var(--mut);font-size:13px}
+.stat .n .up{color:var(--ok)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:13px 16px;font-weight:650;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan-dk);font-weight:700}
+details[open] summary::after{content:"–"}
+details .b{padding:0 16px 14px}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.min{color:var(--mut);font-size:13px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+tr.pick td:first-child{font-weight:700;color:var(--cyan-dk)}
+.note{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
+.q{font-weight:650;margin-top:10px}
+.wrap{overflow-x:auto}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12px}
+</style></head><body>
+<header><div class="in"><h1>◆ P2A Demo Hub</h1><p>Meeting prep, results and every tool in one place. No member details on this page.</p></div></header>
+<main>
+
+<h2 class="grp">Open a tool</h2>
+<div class="launch">
+  <a class="tool" href="../EVO-Agent-Card/" target="_blank" rel="noopener"><b>Agent card <span class="tag">1.27 · demo</span></b><span>Steps, reply and ticket for each case</span></a>
+  <a class="tool" href="../EVO-SOP-Builder/" target="_blank" rel="noopener"><b>SOP Builder <span class="tag">4.x</span></b><span>Build or edit an SOP, download the file</span></a>
+  <a class="tool test" href="../EVO-P2A-Cards/" target="_blank" rel="noopener"><b>P2A Cards <span class="tag t">2.2 · test</span></b><span>Agent card that loads the master library</span></a>
+  <a class="tool test" href="../EVO-Cards-SOP-Builder/" target="_blank" rel="noopener"><b>Cards SOP Builder <span class="tag t">5.0 · test</span></b><span>Edit SOPs straight from the master</span></a>
+  <a class="tool test" href="../EVO-Assets-Tracker/" target="_blank" rel="noopener"><b>Assets Tracker <span class="tag t">1.1 · test</span></b><span>Admin: versions, feedback, merges, case logs</span></a>
+  <a class="tool" href="../EVO-P2A-Preview/" target="_blank" rel="noopener"><b>P2A Preview <span class="tag">older</span></b><span>The earlier full P2A app</span></a>
+</div>
+
+<h2 class="grp">The headline</h2>
+<div class="stats">
+  <div class="stat"><div class="n">4:03 → <span class="up">1:48</span></div><div class="l">Average handle time, Non-BC licence emails, after one day of fixes</div></div>
+  <div class="stat"><div class="n">0/5 → <span class="up">4/7</span></div><div class="l">Right first time (rated cases)</div></div>
+  <div class="stat"><div class="n">19 <small>real cases</small></div><div class="l">Used live over 2 days; the case log found 5 fixes, all done the same day</div></div>
+  <div class="stat"><div class="n">25/25</div><div class="l">Test cases pass</div></div>
+</div>
+<div class="note">Honest caveat: this compares the card with itself (day 1 vs day 2). There is no old-way baseline for these emails yet. A pilot would give it.</div>
+
+<details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
+<ol>
+<li><b>The problem</b> <span class="min">1 min</span>: about 2/3 of my email is licence, eligibility and registration. About 1 in 10 members write back because something was missing.</li>
+<li><b>Demo case 1: Visitor</b> <span class="min">2 min</span>: paste the summary, the SOP is picked, tick the answers, copy the reply, copy the ticket (no end date, status PENDING).</li>
+<li><b>Demo case 2: Student with study permit</b> <span class="min">3 min</span>: exemption ticket with Reason Student and the end date filled in as YYYY-MM-DD.</li>
+<li><b>The numbers</b> <span class="min">1 min</span>: the headline above, with the caveat.</li>
+<li><b>The feedback loop</b> <span class="min">1 min</span>: the case log caught a wrong ticket, a duplicate SOP and a template, and they were fixed the same day.</li>
+<li><b>Where AI can help the team</b> <span class="min">3 min</span>: the three picks below.</li>
+<li><b>What's next</b> <span class="min">1 min</span>: admins keep one master library (Assets Tracker) and agents load it (P2A Cards). Describe it, don't demo it.</li>
+<li><b>The ask</b>: a 2-week pilot with 2 or 3 agents on Non-BC and approvals, plus protected time to build.</li>
+</ol>
+<div class="note">Use made-up details only on screen (Alex Sample, @example.com). Never show a real member email.</div>
+</div></details>
+
+<details><summary>Where AI can help the team <span class="min">8 ideas</span></summary><div class="b">
+<p style="margin:4px 0 8px">All of these use tools we already have (Copilot, Rovo). No member data goes to outside AI. <b>Bold rows = the three to pitch.</b></p>
+<div class="wrap"><table>
+<tr><th>#</th><th>Idea</th><th>Value</th><th>Effort</th></tr>
+<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Quick wins</td></tr>
+<tr><td>1</td><td>Copilot email summary: issue, documents sent, what's missing</td><td>Less reading per case</td><td>Low</td></tr>
+<tr class="pick"><td>2</td><td><b>Reply in one go: Copilot drafts from approved templates and asks for everything missing at once</b></td><td>Fewer second rounds (1 in 10 today, 1 in 6 on eligibility)</td><td>Low</td></tr>
+<tr><td>3</td><td>Rovo for SOP answers instead of searching Confluence</td><td>Faster answers, fewer "ask a lead"</td><td>Low</td></tr>
+<tr class="pick"><td>4</td><td><b>Weekly contact-reason report from Copilot (counts only)</b></td><td>See where team time goes</td><td>Low</td></tr>
+<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Bigger bets</td></tr>
+<tr class="pick"><td>5</td><td><b>Agent card pilot for the top 3 topics</b></td><td>Handle time 4:03 → 1:48 in testing</td><td>Medium, already built</td></tr>
+<tr><td>6</td><td>Confluence health check with Rovo: stale or conflicting pages</td><td>One source of truth that stays true</td><td>Low to medium</td></tr>
+<tr><td>7</td><td>AI "member" for training: new agents practise on made-up cases with answer keys</td><td>Faster onboarding, no risk</td><td>Medium</td></tr>
+<tr><td>8</td><td>Outlook add-in or Power Automate: email to card with no copy-paste</td><td>Most clicks saved long term</td><td>High, needs IT</td></tr>
+</table></div>
+</div></details>
+
+<details><summary>Talking points by audience</summary><div class="b">
+<p class="q">AI and tools angle</p>
+<ul><li>No member data goes into AI. The card is plain page logic; Copilot only polishes the reply.</li><li>It follows Confluence and flags where pages disagree.</li><li>Built with free tools; code stays in one place and can be hosted for the team.</li></ul>
+<p class="q">Team and operations angle</p>
+<ul><li>Time saved per case and fewer members writing back.</li><li>Agents still decide. It reminds them of steps they already know; it doesn't replace training.</li><li>Every case can leave feedback, so SOPs improve from real work.</li></ul>
+</div></details>
+
+<details><summary>Likely questions</summary><div class="b">
+<p class="q">Is member data safe?</p><p>Names and emails stay in Outlook and the back office. The card sees a scrubbed summary only.</p>
+<p class="q">Who keeps the SOPs right?</p><p>Confluence stays the source of truth and page owners own the SOPs. The card flags conflicts.</p>
+<p class="q">How much time does it save versus today?</p><p>"I'll have the old-way baseline from the pilot." Don't guess.</p>
+<p class="q">Has IT or security seen it?</p><p>Not yet. That's the next step once there's an OK to pilot.</p>
+<p class="q">What does it cost?</p><p>Nothing extra. Copilot and Rovo are already licensed; the card is a free web page.</p>
+</div></details>
+
+<details><summary>Fallback plan</summary><div class="b">
+<ol><li>Agent card won't open: refresh, then try a private window.</li><li>Still stuck: show the steps from the run order on paper and keep going.</li><li>Nothing works: talk through the numbers above and the run order.</li><li>Do one dry run the night before with made-up names only.</li></ol>
+</div></details>
+
+</main>
+<footer>Updated 2026-12-02 · <a href="../" style="color:inherit">All EVO tools</a></footer>
+</body></html>
