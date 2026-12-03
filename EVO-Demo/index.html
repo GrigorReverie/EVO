@@ -25,6 +25,11 @@ a.tool.test{border-left-color:var(--warn)}
 .pc .lib{font-size:13px;color:var(--mut);margin:auto 0 10px}
 a.go{display:block;text-align:center;background:var(--cyan-dk);color:#fff;text-decoration:none;font-weight:650;padding:10px;border-radius:8px}
 @media (prefers-color-scheme:dark){a.go{color:#06202a}}
+.bars{display:grid;gap:5px}
+.br{display:grid;grid-template-columns:minmax(120px,210px) 1fr 38px;gap:8px;align-items:center;font-size:13px}
+.bl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{background:var(--soft);border-radius:4px;height:14px;overflow:hidden}.bt i{display:block;height:100%;background:var(--cyan-dk);border-radius:4px}
+.bv{color:var(--mut);text-align:right}
 h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -90,7 +95,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 
 <details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
 <ol>
-<li><b>The problem</b> <span class="min">1 min</span>: about 2/3 of my email is licence, eligibility and registration. About 1 in 10 members write back because something was missing.</li>
+<li><b>The problem</b> <span class="min">1 min</span>: open "AI in action". About 2/3 of my email is licence, eligibility and registration. About 1 in 10 members write back because something was missing.</li>
 <li><b>Demo case 1: Visitor</b> <span class="min">2 min</span>: paste the summary, the SOP is picked, tick the answers, copy the reply, copy the ticket (no end date, status PENDING).</li>
 <li><b>Demo case 2: Student with study permit</b> <span class="min">3 min</span>: exemption ticket with Reason Student and the end date filled in as YYYY-MM-DD.</li>
 <li><b>The numbers</b> <span class="min">1 min</span>: the headline above, with the old-way 2:30 as context.</li>
@@ -100,6 +105,35 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 <li><b>The ask</b>: a 2-week pilot with 2 or 3 agents on Non-BC and approvals, plus protected time to build.</li>
 </ol>
 <div class="note">Use made-up details only on screen (Alex Sample, @example.com). Never show a real member email.</div>
+</div></details>
+
+<details open><summary>AI in action: what my sent mail shows <span class="min">Copilot, 30 days</span></summary><div class="b">
+<p style="margin:4px 0 10px">I asked Copilot to sort my own sent emails from the last 30 days by topic, and to say which members wrote back and why. It took minutes and used counts only, no names. This is what idea 5 (the weekly contact-reason report) would give the whole team.</p>
+<div class="stats" style="margin-bottom:12px">
+  <div class="stat"><div class="n">~300</div><div class="l">emails I sent in 30 days</div></div>
+  <div class="stat"><div class="n">~2/3</div><div class="l">were licence, eligibility or registration</div></div>
+  <div class="stat"><div class="n">1 in 10</div><div class="l">members wrote back, mostly for missing info</div></div>
+</div>
+<div class="bars">
+<div class="br"><span class="bl">Non-BC licence / eligibility</span><span class="bt"><i style="width:100%"></i></span><span class="bv">23%</span></div>
+<div class="br"><span class="bl">Driving records & licence docs</span><span class="bt"><i style="width:79%"></i></span><span class="bv">18%</span></div>
+<div class="br"><span class="bl">Account approval / registration</span><span class="bt"><i style="width:64%"></i></span><span class="bv">15%</span></div>
+<div class="br"><span class="bl">Suspension / reactivation</span><span class="bt"><i style="width:50%"></i></span><span class="bv">12%</span></div>
+<div class="br"><span class="bl">Billing / refunds</span><span class="bt"><i style="width:36%"></i></span><span class="bv">8%</span></div>
+<div class="br"><span class="bl">Cancellation</span><span class="bt"><i style="width:21%"></i></span><span class="bv">5%</span></div>
+<div class="br"><span class="bl">Other</span><span class="bt"><i style="width:21%"></i></span><span class="bv">5%</span></div>
+<div class="br"><span class="bl">Parking</span><span class="bt"><i style="width:14%"></i></span><span class="bv">3%</span></div>
+<div class="br"><span class="bl">Login / app</span><span class="bt"><i style="width:14%"></i></span><span class="bv">3%</span></div>
+<div class="br"><span class="bl">Membership card</span><span class="bt"><i style="width:14%"></i></span><span class="bv">3%</span></div>
+<div class="br"><span class="bl">Minutes</span><span class="bt"><i style="width:11%"></i></span><span class="bv">3%</span></div>
+<div class="br"><span class="bl">Lost & found / rentals</span><span class="bt"><i style="width:11%"></i></span><span class="bv">3%</span></div>
+</div>
+<p class="q">Who writes back most</p>
+<div class="wrap"><table><tr><th>Topic</th><th>Write back</th></tr>
+<tr><td>Suspension / reactivation</td><td>about 1 in 5</td></tr>
+<tr><td>Non-BC licence / eligibility</td><td>about 1 in 6</td></tr>
+<tr><td>Driving records</td><td>about 1 in 11</td></tr></table></div>
+<div class="note">What it tells us: the biggest topic is also one of the most repeated, so one reply that asks for everything at once saves a second round. That's where P2A Cards started. Numbers are Copilot estimates, not exact counts.</div>
 </div></details>
 
 <details><summary>Extra: 10 AI ideas for the team <span class="min">not P2A</span></summary><div class="b">
