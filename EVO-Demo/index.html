@@ -36,11 +36,12 @@ h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08
 .stat .n{font-size:28px;font-weight:750;line-height:1.1}.stat .n small{font-size:15px;color:var(--mut);font-weight:500}
 .stat .l{color:var(--mut);font-size:13px}
 .stat .n .up{color:var(--ok)}
+details.sub{background:var(--bg)}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px}
 summary{cursor:pointer;padding:13px 16px;font-weight:650;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--cyan-dk);font-weight:700}
-details[open] summary::after{content:"–"}
+details[open]>summary::after{content:"–"}
 details .b{padding:0 16px 14px}
 ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}
 .min{color:var(--mut);font-size:13px;white-space:nowrap}
@@ -124,7 +125,9 @@ TOTAL: 133.70</pre>
 <p class="q">Speeding up daily work</p><ul><li><b>Refill receipt review</b>: reads receipt images, checks the maths, formats a summary</li><li><b>Batch back-office helper</b>: works through a list of accounts one by one, copies each link and the ticket template, tracks what is done</li><li><b>SQL helper</b>: writes and fixes database queries, with a short explanation each time</li></ul><p class="q">Turning messy knowledge into something usable</p><ul><li><b>Email template export</b>: decoded the Confluence email templates into one readable file each, by category</li><li><b>Registration rules facts sheet</b>: found and settled 14 conflicts between Confluence pages</li><li><b>Confluence map + Rovo prompts</b>: maps support pages and spots stale or conflicting ones</li><li><b>SOP dictation</b>: speak an SOP, AI turns it into steps</li></ul><p class="q">Measuring and testing</p><ul><li><b>Case timer</b>: old way vs new way timings</li><li><b>Mailbox scan with Copilot</b>: the email numbers above</li><li><b>AI test member</b>: writes test cases with answer keys</li></ul><div class="note">All built with free tools in my own time. No member personal data goes into AI.</div>
 </div></details>
 
-<details open><summary>The tools I'm demoing <span class="min">3 tools</span></summary><div class="b">
+<details open><summary>P2A: the tools, results and Q&amp;A <span class="min">demo</span></summary><div class="b">
+<p class="q" style="margin-top:4px">The tools I'm demoing</p>
+
 <div class="purpose">
   <section class="pc">
     <div class="ph"><b>P2A Cards</b><span class="tag">2.2</span></div>
@@ -163,9 +166,8 @@ TOTAL: 133.70</pre>
     <a class="go" href="../EVO-Assets-Tracker/" target="_blank" rel="noopener">Open Assets Tracker →</a>
   </section>
 </div>
-</div></details>
 
-<h2 class="grp">The headline</h2>
+<p class="q" style="margin-top:14px">The headline</p>
 <div class="stats">
   <div class="stat"><div class="n">2:23 → <span class="up">1:48</span></div><div class="l">Average handle time, Non-BC licence emails, after one day of fixes (25% faster; 2 interrupted cases left out)</div></div>
   <div class="stat"><div class="n">0/5 → <span class="up">4/7</span></div><div class="l">Right first time (rated cases)</div></div>
@@ -173,6 +175,23 @@ TOTAL: 133.70</pre>
   <div class="stat"><div class="n">25/25</div><div class="l">Test cases pass</div></div>
 </div>
 <div class="note">Context: the old way, 20 timed registration and driving record emails averaged <b>2:30</b> (quick approvals 1:16, complex 3:10). Different case types, so not a direct before/after; a pilot would time the same emails both ways.</div>
+<div style="display:grid;gap:10px;margin-top:14px"><details class="sub"><summary>Talking points by audience</summary><div class="b">
+<p class="q">AI and tools angle</p>
+<ul><li>No member data goes into AI. The card is plain page logic; Copilot only polishes the reply.</li><li>It follows Confluence and flags where pages disagree.</li><li>Built with free tools; code stays in one place and can be hosted for the team.</li></ul>
+<p class="q">Team and operations angle</p>
+<ul><li>Time saved per case and fewer members writing back.</li><li>Agents still decide. It reminds them of steps they already know; it doesn't replace training.</li><li>Every case can leave feedback, so SOPs improve from real work.</li></ul>
+</div></details><details class="sub"><summary>Likely questions</summary><div class="b">
+<p class="q">Is member data safe?</p><p>Names and emails stay in Outlook and the back office. The card sees a scrubbed summary only.</p>
+<p class="q">Who keeps the SOPs right?</p><p>Confluence stays the source of truth and page owners own the SOPs. The card flags conflicts.</p>
+<p class="q">How much time does it save versus today?</p><p>"I'll have the old-way baseline from the pilot." Don't guess.</p>
+<p class="q">Has IT or security seen it?</p><p>Not yet. That's the next step once there's an OK to pilot.</p>
+<p class="q">What does it cost?</p><p>Nothing extra. Copilot and Rovo are already licensed; the card is a free web page.</p>
+</div></details><details class="sub"><summary>Fallback plan</summary><div class="b">
+<ol><li>Agent card won't open: refresh, then try a private window.</li><li>Still stuck: show the steps from the run order on paper and keep going.</li><li>Nothing works: talk through the numbers above and the run order.</li><li>Do one dry run the night before with made-up names only.</li></ol>
+</div></details></div>
+</div></details>
+
+
 
 <details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
 <ol>
@@ -188,24 +207,11 @@ TOTAL: 133.70</pre>
 <div class="note">Use made-up details only on screen (Alex Sample, @example.com). Never show a real member email.</div>
 </div></details>
 
-<details><summary>Talking points by audience</summary><div class="b">
-<p class="q">AI and tools angle</p>
-<ul><li>No member data goes into AI. The card is plain page logic; Copilot only polishes the reply.</li><li>It follows Confluence and flags where pages disagree.</li><li>Built with free tools; code stays in one place and can be hosted for the team.</li></ul>
-<p class="q">Team and operations angle</p>
-<ul><li>Time saved per case and fewer members writing back.</li><li>Agents still decide. It reminds them of steps they already know; it doesn't replace training.</li><li>Every case can leave feedback, so SOPs improve from real work.</li></ul>
-</div></details>
 
-<details><summary>Likely questions</summary><div class="b">
-<p class="q">Is member data safe?</p><p>Names and emails stay in Outlook and the back office. The card sees a scrubbed summary only.</p>
-<p class="q">Who keeps the SOPs right?</p><p>Confluence stays the source of truth and page owners own the SOPs. The card flags conflicts.</p>
-<p class="q">How much time does it save versus today?</p><p>"I'll have the old-way baseline from the pilot." Don't guess.</p>
-<p class="q">Has IT or security seen it?</p><p>Not yet. That's the next step once there's an OK to pilot.</p>
-<p class="q">What does it cost?</p><p>Nothing extra. Copilot and Rovo are already licensed; the card is a free web page.</p>
-</div></details>
 
-<details><summary>Fallback plan</summary><div class="b">
-<ol><li>Agent card won't open: refresh, then try a private window.</li><li>Still stuck: show the steps from the run order on paper and keep going.</li><li>Nothing works: talk through the numbers above and the run order.</li><li>Do one dry run the night before with made-up names only.</li></ol>
-</div></details>
+
+
+
 
 </main>
 <footer>Updated 2026-12-02 · <a href="../" style="color:inherit">All EVO tools</a></footer>
