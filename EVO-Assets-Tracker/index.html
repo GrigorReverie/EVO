@@ -88,7 +88,7 @@ details.grp{border-top:1px solid var(--line);padding:2px 0}details.grp>summary{p
 <script>
 (() => {
 'use strict';
-const VER = '1.2';
+const VER = '1.3';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = {
@@ -120,14 +120,15 @@ function seedState() {
   (SEED.sops || []).forEach(s => { A.sop[s.title] = { versions: [{ n: 1, at, by, note: 'Starting copy', data: s }], cur: 1 }; });
   Object.keys(SEED.templates || {}).forEach(k => { A.tpl[k] = { versions: [{ n: 1, at, by, note: 'Starting copy', data: SEED.templates[k] }], cur: 1, group: G0[k] || 'Other' }; });
   (SEED.std || []).forEach(x => { A.std[x.name] = { versions: [{ n: 1, at, by, note: 'Starting copy', data: x }], cur: 1 }; });
-  P = []; R = []; LOG = []; FB = []; M = []; LINKS = []; RN = [];
+  P = []; R = []; LOG = []; FB = []; M = []; LINKS = []; RN = []; GONE = [];
 }
+let GONE = []; // 1.3: deleted for good [{k,t,at}]; the next master still lists them as removed so P2A Cards drops them
 function load() {
   const s = ls.get('state', null);
-  if (s && s.A) { ({ A, P, R, LOG, FB, M } = s); LINKS = s.LINKS || []; RN = s.RN || []; } else seedState();
+  if (s && s.A) { ({ A, P, R, LOG, FB, M } = s); LINKS = s.LINKS || []; RN = s.RN || []; GONE = s.GONE || []; } else seedState();
   Object.keys(A.tpl).forEach(k => { if (!A.tpl[k].group) A.tpl[k].group = G0[k] || 'Other'; });
 }
-function save() { ls.set('state', { A, P, R, LOG, FB, M, LINKS, RN, saved: now() }); }
+function save() { ls.set('state', { A, P, R, LOG, FB, M, LINKS, RN, GONE, saved: now() }); }
 load();
 
 const curV = (k, t) => { const a = A[k][t]; return a && a.versions.find(v => v.n === a.cur); };
@@ -378,7 +379,7 @@ function hitOf(k, t) { if (!q) return { ok: true }; const ql = q.toLowerCase().t
   const line = body.split(/\n|(?<=[.!?])\s+/).find(l => l.toLowerCase().includes(words[0])) || ''; return { ok: true, snip: line.trim().slice(0, 110) }; }
 function liHtml(k, t, h) { if (!A[k][t]) { const ps = openProps(k, t); return `<div class="li ${sel[k] === t ? 'on' : ''}" data-sel="${esc(t)}"><b>${esc(t)}</b><small><span class="pill grn">New</span> proposed by ${esc([...new Set(ps.map(p => p.from))].join(', '))} · <span class="pill amb">to review</span></small></div>`; }
   const a = A[k][t], v = curV(k, t) || {}, st = stats(k, t), np = openProps(k, t).length;
-  return `<div class="li ${sel[k] === t ? 'on' : ''} ${a.removed ? 'gone' : ''}" data-sel="${esc(t)}"><b>${esc(t)}</b><small>v${a.cur} · ${fday(v.at)}${st.yes + st.no ? ` · 👍 ${st.yes}` : ''}${st.no ? ` · fixed ${st.no}` : ''}${st.flags ? ` · ⚑ ${st.flags}` : ''}${np ? ` · <span class="pill amb">${np} proposal${np > 1 ? 's' : ''}</span>` : ''}${a.removed ? ' · removed from master' : ''}${a.was && a.was.length ? ' · was ' + esc(a.was[a.was.length - 1]) : ''}</small>${h && h.snip ? `<small class="snip">“…${esc(h.snip)}…”</small>` : ''}</div>`; }
+  return `<div class="li ${sel[k] === t ? 'on' : ''} ${a.removed ? 'gone' : ''}" data-sel="${esc(t)}"><b>${esc(t)}</b><small>v${a.cur} · ${fday(v.at)}${st.yes + st.no ? ` · 👍 ${st.yes}` : ''}${st.no ? ` · fixed ${st.no}` : ''}${st.flags ? ` · ⚑ ${st.flags}` : ''}${np ? ` · <span class="pill amb">${np} proposal${np > 1 ? 's' : ''}</span>` : ''}${a.removed ? ' · retired' : ''}${a.was && a.was.length ? ' · was ' + esc(a.was[a.was.length - 1]) : ''}</small>${h && h.snip ? `<small class="snip">“…${esc(h.snip)}…”</small>` : ''}</div>`; }
 function tplGroupsHtml(L, H) {
   const groups = {}; const add = (g, t) => (groups[g] = groups[g] || []).push(t);
   if (TV === 'sop') { const used = new Set(); titles('sop').filter(s => !A.sop[s].removed).forEach(s => { const d = curData('sop', s); L.forEach(t => { if (tplRefs(d, t)) { add('SOP: ' + s, t); used.add(t); } }); }); L.filter(t => !used.has(t)).forEach(t => add('Not used by any SOP', t)); }
@@ -386,20 +387,21 @@ function tplGroupsHtml(L, H) {
   const names = Object.keys(groups).sort((a, b) => (a === 'Not used by any SOP') - (b === 'Not used by any SOP') || a.localeCompare(b));
   return names.map(g => { const open = q || GOPEN.has(g) || groups[g].includes(sel.tpl) || groups[g].some(t => openProps('tpl', t).length);
     return `<details class="grp" data-g="${esc(g)}" ${open ? 'open' : ''}><summary><b>${esc(g)}</b> <span class="pill gry">${groups[g].length}</span>${groups[g].some(t => openProps('tpl', t).length) ? ' <span class="pill amb">review</span>' : ''}</summary>${groups[g].map(t => liHtml('tpl', t, H[t])).join('')}</details>`; }).join(''); }
+const retHtml = (k, R, H) => R.length ? `<details class="grp" data-g="__retired" ${q || GOPEN.has('__retired') || R.includes(sel[k]) ? 'open' : ''}><summary><b>Retired</b> <span class="pill gry">${R.length}</span></summary>${R.map(t => liHtml(k, t, H[t])).join('')}</details>` : '';
 function listCard(k) {
   const H = {}; const L = listTitles(k).filter(t => { const h = hitOf(k, t); H[t] = h; return h.ok; });
-  L.sort((a, b) => (openProps(k, b).length - openProps(k, a).length) || ((A[k][a].removed ? 1 : 0) - (A[k][b].removed ? 1 : 0)) || a.localeCompare(b));
+  L.sort((a, b) => (openProps(k, b).length - openProps(k, a).length) || (((A[k][a] || {}).removed ? 1 : 0) - ((A[k][b] || {}).removed ? 1 : 0)) || a.localeCompare(b));
   return `<div class="card"><input class="srch" id="q" placeholder="${k === 'tpl' ? 'Search names and words in the text' : 'Search ' + (k === 'sop' ? 'SOPs' : KINDS[k].toLowerCase())}" value="${esc(q)}">
   ${k === 'tpl' ? `<div class="seg" role="group" aria-label="Group templates by">${[['group', 'By group'], ['sop', 'By SOP'], ['az', 'A–Z']].map(([v, l]) => `<button class="${TV === v ? 'on' : ''}" data-tv="${v}">${l}</button>`).join('')}</div>` : ''}
   <div class="muted small" style="margin:6px 2px">${q ? L.length + ' match' + (L.length === 1 ? '' : 'es') + (k === 'tpl' ? ' (names and text)' : '') : 'Name · version · last change · feedback'}</div>
-  <div>${!L.length ? '<div class="muted">Nothing matches.</div>' : k === 'tpl' && TV !== 'az' ? tplGroupsHtml(L, H) : L.map(t => liHtml(k, t, H[t])).join('')}</div>
+  <div>${!L.length ? '<div class="muted">Nothing matches.</div>' : (LA => (k === 'tpl' && TV !== 'az' ? tplGroupsHtml(LA, H) : LA.map(t => liHtml(k, t, H[t])).join('')) + retHtml(k, L.filter(t => A[k][t] && A[k][t].removed), H))(L.filter(t => !(A[k][t] && A[k][t].removed)))}</div>
   <div class="opts"><button class="btn" data-x="new">+ New ${ONE[k]}</button>${k === 'sop' ? '<button class="btn" data-x="upmd">Upload Builder file</button>' : ''}</div></div>`;
 }
 function versionsCard(k, t) {
   const a = A[k][t], show = viewV || a.cur, v = a.versions.find(x => x.n === show);
-  return `<div class="card"><h2>${esc(t)} ${a.removed ? '<span class="pill gry">Removed from master</span>' : ''}<span class="sp"></span>
+  return `<div class="card"><h2>${esc(t)} ${a.removed ? '<span class="pill gry">Retired</span>' : ''}<span class="sp"></span>
    <button class="btn sm" data-x="edit">Edit</button><button class="btn sm" data-x="rename">Rename</button>${k === 'sop' ? '<button class="btn sm" data-x="tobuilder">Edit in SOP Builder</button><button class="btn sm" data-x="upmd">Upload newer version</button>' : ''}
-   ${a.removed ? '<button class="btn sm" data-x="restore">Put back</button>' : '<button class="btn sm del" data-x="remove">Remove</button>'}</h2>
+   ${a.removed ? '<button class="btn sm" data-x="restore">Put back</button><button class="btn sm del" data-x="delask">Delete for good</button>' : '<button class="btn sm" data-x="remove">Retire</button>'}</h2>
    <div class="vline">${a.versions.map((x, i) => `${i ? '<span class="vsep">──</span>' : ''}<button class="vdot ${x.n === a.cur ? 'cur' : ''} ${x.n === show ? 'sel' : ''}" data-v="${x.n}" title="${esc(fdt(x.at) + ' · ' + x.by + (x.note ? ' · ' + x.note : ''))}">v${x.n}${x.n === a.cur ? ' (in use)' : ''}</button>`).join('')}${openProps(k, t).length ? '<span class="vsep">──</span><span class="pill amb">proposals below</span>' : ''}</div>
    ${v ? `<div class="muted small" style="margin-top:6px">v${v.n} · ${fdt(v.at)} · ${esc(v.by)}${v.note ? ' · “' + esc(v.note) + '”' : ''}${v.from && v.from.length ? ' · from ' + esc(v.from.join(', ')) : ''}</div>
    ${v.n !== a.cur ? `<div class="opts"><button class="btn" data-x="usev" data-n="${v.n}">Use v${v.n} again (saved as a new version)</button><button class="btn" data-v="${a.cur}">Back to v${a.cur}</button></div>` : ''}
@@ -536,19 +538,19 @@ function download(name, text, type) {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); toast('Downloaded ' + name); } catch (e) { toast('Download is not available here. Use Copy.'); }
 }
 async function copy(text, what) { try { await navigator.clipboard.writeText(text); toast((what || 'Text') + ' copied'); } catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast((what || 'Text') + ' copied'); } catch (x) { toast('Copy failed'); } ta.remove(); } }
-let snap = null; const keep = () => { snap = JSON.stringify({ A, P, R, LOG, FB, M, LINKS, RN }); };
-const undoSnap = () => { if (!snap) return; ({ A, P, R, LOG, FB, M, LINKS, RN } = JSON.parse(snap)); snap = null; save(); render(); };
+let snap = null; const keep = () => { snap = JSON.stringify({ A, P, R, LOG, FB, M, LINKS, RN, GONE }); };
+const undoSnap = () => { if (!snap) return; ({ A, P, R, LOG, FB, M, LINKS, RN, GONE } = JSON.parse(snap)); GONE = GONE || []; snap = null; save(); render(); };
 function masterObj(n, note) {
   const sops = titles('sop').filter(t => !A.sop[t].removed).map(t => Object.assign(clone(curData('sop', t)), { mv: A.sop[t].cur }));
   const tpl = {}; titles('tpl').filter(t => !A.tpl[t].removed).forEach(t => tpl[t] = curData('tpl', t));
   const std = titles('std').filter(t => !A.std[t].removed).map(t => clone(curData('std', t)));
-  const removed = { sop: titles('sop').filter(t => A.sop[t].removed), tpl: titles('tpl').filter(t => A.tpl[t].removed), std: titles('std').filter(t => A.std[t].removed) };
+  const removed = { sop: titles('sop').filter(t => A.sop[t].removed), tpl: titles('tpl').filter(t => A.tpl[t].removed), std: titles('std').filter(t => A.std[t].removed) }; GONE.forEach(d => { if (!A[d.k][d.t] && !removed[d.k].includes(d.t)) removed[d.k].push(d.t); });
   return { kind: 'P2A master library', n, made: new Date().toISOString(), note, by: 'P2A Assets Tracker ' + VER, sops, tpl, std, links: LINKS.map(l => ({ l: l.l, u: l.u, w: l.w })), removed, groups: Object.fromEntries(titles('tpl').map(t => [t, A.tpl[t].group || 'Other'])), renamed: RN.map(r => ({ k: r.k, from: r.from, to: r.to })) };
 }
 function changedSince() {
   const last = M.length ? M[M.length - 1].at : 0, out = [];
   Object.keys(KINDS).forEach(k => titles(k).forEach(t => { const v = curV(k, t); if (v && v.at > last && (last || v.n > 1) && !(v.note || '').includes(' renamed: ')) out.push(`${ONE[k]}: ${t} → v${v.n}${v.note ? ' (' + v.note + ')' : ''}`); if (A[k][t].removed && A[k][t].removedAt > last) out.push(`${ONE[k]}: ${t} removed`); }));
-  RN.filter(r => r.at > last).forEach(r => out.push(`${ONE[r.k]} renamed: ${r.from} → ${r.to}`));
+  RN.filter(r => r.at > last).forEach(r => out.push(`${ONE[r.k]} renamed: ${r.from} → ${r.to}`)); GONE.filter(d => d.at > last && !A[d.k][d.t]).forEach(d => out.push(`${ONE[d.k]}: ${d.t} deleted`));
   return out;
 }
 function editDlg(k, t, startText, note, fromList) {
@@ -587,7 +589,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'tgrp') { const t = sel.tpl; let g = e.target.value; if (g === '__new') return dlg(`<h2>New group</h2><input class="srch" id="ngname" placeholder="Group name"><div class="opts"><button class="btn pri" data-x="nggo">Move “${esc(t)}” there</button><button class="btn" data-x="close">Cancel</button></div>`);
     keep(); A.tpl[t].group = g; GOPEN.add(g); save(); render(); return toast('Moved to ' + g, undoSnap); }
   if (e.target.id === 'lfs') { LF.sop = e.target.value; render(); } if (e.target.id === 'lff') { LF.from = e.target.value; render(); }
-  if (e.target.id === 'restf') { const f = e.target.files[0]; if (!f) return; f.text().then(txt => { let d; try { d = JSON.parse(txt); } catch (x) { return toast('That is not a backup file'); } if (d.kind !== 'P2A Assets Tracker backup' || !d.state) return toast('That is not a backup file'); keep(); ({ A, P, R, LOG, FB, M } = d.state); LINKS = d.state.LINKS || []; RN = d.state.RN || []; save(); closeDlg(); render(); toast('Backup restored', undoSnap); }); }
+  if (e.target.id === 'restf') { const f = e.target.files[0]; if (!f) return; f.text().then(txt => { let d; try { d = JSON.parse(txt); } catch (x) { return toast('That is not a backup file'); } if (d.kind !== 'P2A Assets Tracker backup' || !d.state) return toast('That is not a backup file'); keep(); ({ A, P, R, LOG, FB, M } = d.state); LINKS = d.state.LINKS || []; RN = d.state.RN || []; GONE = d.state.GONE || []; save(); closeDlg(); render(); toast('Backup restored', undoSnap); }); }
 });
 $('file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) { keep(); readFiles(f); } };
 document.addEventListener('click', e => {
@@ -630,7 +632,19 @@ document.addEventListener('click', e => {
     if (d.props) d.props.split(',').filter(Boolean).forEach(id => { const p = P.find(z => z.id === id); if (p) p.status = 'adapted'; });
     sel[kk] = title; save(); closeDlg(); viewV = null; render(); return toast('Saved ' + ONE[kk] + ' v' + A[kk][title].cur, undoSnap);
   }
-  if (x === 'remove') { keep(); A[k][t].removed = true; A[k][t].removedAt = now(); save(); render(); return toast(`Removed from the next master. Its versions are kept.`, undoSnap); }
+  if (x === 'remove') { keep(); A[k][t].removed = true; A[k][t].removedAt = now(); save(); render(); return toast(`Retired: left out of the next master. Its versions are kept.`, undoSnap); }
+  if (x === 'delask') { const imp = [];
+    const nv = A[k][t].versions.length; imp.push(`${nv} version${nv > 1 ? 's' : ''} and their history`);
+    const np = P.filter(p => p.kind === k && p.title === t && p.status === 'open').length; if (np) imp.push(`${np} open proposal${np > 1 ? 's' : ''}`);
+    const nf = FB.filter(f => k === 'sop' && f.sop === t).length + [].concat(...FB.map(f => f.flags || [])).filter(f => k === 'tpl' ? f.tpl === t : k === 'sop' ? f.sop === t : false).length; if (nf) imp.push(`${nf} feedback entr${nf > 1 ? 'ies' : 'y'} about it`);
+    const refs = k === 'tpl' ? titles('sop').filter(s => tplRefs(curData('sop', s), t)) : k === 'sop' ? titles('std').filter(s => (curData('std', s) || {}).sop === t) : [];
+    return dlg(`<h2>Delete “${esc(t)}” for good?</h2><p class="muted small">It leaves the Tracker completely. The next master tells P2A Cards to drop it too. Case logs are kept as records.</p>
+    <h3 class="small muted">What goes with it</h3><ul class="small">${imp.map(z => `<li>${esc(z)}</li>`).join('')}</ul>
+    ${refs.length ? `<p class="hint">Still pointing to it: ${refs.map(s => '“' + esc(s) + '”').join(', ')}. ${k === 'tpl' ? 'Those SOP parts will show the template name with no text.' : 'Those ticket formats lose their SOP link.'}</p>` : ''}
+    <div class="opts"><button class="btn del" data-x="delgo">Delete for good</button><button class="btn" data-x="close">Cancel</button></div>`); }
+  if (x === 'delgo') { keep(); delete A[k][t]; P = P.filter(p => !(p.kind === k && p.title === t && p.status === 'open'));
+    if (k === 'sop') FB = FB.filter(f => f.sop !== t); FB.forEach(f => { if (f.flags) f.flags = f.flags.filter(g => !(k === 'tpl' ? g.tpl === t : k === 'sop' ? g.sop === t : false)); });
+    GONE = GONE.filter(z => !(z.k === k && z.t === t)); GONE.push({ k, t, at: now() }); sel[k] = null; viewV = null; save(); closeDlg(); render(); return toast('Deleted ' + t, undoSnap); }
   if (x === 'restore') { keep(); A[k][t].removed = false; save(); render(); return toast('Back in the master', undoSnap); }
   if (x === 'usev') { keep(); const v = A[k][t].versions.find(z => z.n === +d.n); addVersion(k, t, v.data, 'Back to v' + v.n); viewV = null; save(); render(); return toast('v' + v.n + ' is in use again (saved as v' + A[k][t].cur + ')', undoSnap); }
   const P1 = d.p ? P.find(z => z.id === d.p) : null;
@@ -672,7 +686,7 @@ document.addEventListener('click', e => {
 document.addEventListener('toggle', e => { const g = e.target.dataset && e.target.dataset.g; if (g != null) { if (e.target.open) GOPEN.add(g); else GOPEN.delete(g); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDlg(); });
 { const th = ls.get('theme', null); if (th) document.documentElement.dataset.theme = th; }
-window.__pat = { state: () => ({ A, P, R, LOG, FB, M, LINKS, RN }), renameAsset: (...a) => renameAsset(...a), readOne, parts, buildMerged, MG: () => MG, masterObj, render, save };
+window.__pat = { state: () => ({ A, P, R, LOG, FB, M, LINKS, RN, GONE }), renameAsset: (...a) => renameAsset(...a), readOne, parts, buildMerged, MG: () => MG, masterObj, render, save };
 render();
 })();
 </script>
