@@ -95,6 +95,31 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 </div></details>
 
 
+<details open><summary>AI in action: refill receipt review <span class="min">images</span></summary><div class="b">
+<p style="margin:4px 0 10px">A tool I built: paste refill receipt screenshots, and AI reads each one and lays it out ready to check. A person still makes the call; AI does the reading.</p>
+<div class="stats" style="margin-bottom:12px">
+  <div class="stat"><div class="n" style="font-size:20px">Reads</div><div class="l">Date and time, fuel-only amount (skips coffee, car washes, holds), litres, price, plate</div></div>
+  <div class="stat"><div class="n" style="font-size:20px">Checks</div><div class="l">Litres × price vs amount paid; pre-auth hold vs final receipt; a confidence score per receipt</div></div>
+  <div class="stat"><div class="n" style="font-size:20px">Formats</div><div class="l">Sorted by date, one copy-ready summary with the total</div></div>
+</div>
+<div class="wrap"><table>
+<tr><th>Receipt</th><th>AI reads</th><th>Result</th></tr>
+<tr><td>Regular receipt with coffee and chips</td><td>Fuel line only</td><td style="color:var(--ok)">✓ Litres × price matches</td></tr>
+<tr><td>Pre-authorization hold, $100</td><td>Paired with its final receipt 8 minutes later</td><td style="color:var(--ok)">✓ Hold not counted</td></tr>
+<tr><td>Blurry photo</td><td>Amount unclear</td><td style="color:var(--warn)">⚠ Low confidence, check by eye</td></tr>
+</table></div>
+<pre style="background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0 0;white-space:pre-wrap">License plate: ABC 123
+
+Date and time: 2026-10-14 08:12
+Amount: 58.05
+
+Date and time: 2026-10-16 08:06
+Amount: 75.65
+
+TOTAL: 133.70</pre>
+<div class="note">Example with made-up receipts. What it shows: AI handles the slow part (reading every image and spotting holds and extras), so the review becomes "check what AI flagged". It also learns from corrections: fix a misread and it saves a rule for next time.</div>
+</div></details>
+
 <h2 class="grp">The tools I'm demoing</h2>
 <div class="purpose">
   <section class="pc">
@@ -147,7 +172,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 <details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
 <ol>
 <li><b>What can we use AI for?</b> <span class="min">5 min</span>: the ideas list, then the three picks.</li>
-<li><b>AI in action</b> <span class="min">2 min</span>: Copilot read a month of my sent mail in minutes. About 2/3 is licence, eligibility and registration; 1 in 10 members write back.</li>
+<li><b>AI in action</b> <span class="min">3 min</span>: Copilot read a month of my sent mail in minutes (about 2/3 is licence, eligibility and registration; 1 in 10 members write back), and the refill receipt review reads images for us.</li>
 <li><b>Demo case 1: Visitor</b> <span class="min">2 min</span>: paste the summary, the SOP is picked, tick the answers, copy the reply, copy the ticket (no end date, status PENDING).</li>
 <li><b>Demo case 2: Student with study permit</b> <span class="min">3 min</span>: exemption ticket with Reason Student and the end date filled in as YYYY-MM-DD.</li>
 <li><b>The numbers</b> <span class="min">1 min</span>: the headline, with the old-way 2:30 as context.</li>
