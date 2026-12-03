@@ -68,6 +68,7 @@ details>summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}
 .opt.pb:hover{border-color:var(--am)}
 .opt.pb.sug{border-style:dashed}
 .opt.on.pb{background:var(--amS);border-color:var(--am);color:var(--am);box-shadow:inset 0 0 0 1px var(--am)}
+.opt.pick.sel{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.opt.pick:not(.sel){background:var(--bg)}
 .chk{border-top:1px solid var(--line);padding:9px 0}
 .chk:first-of-type{border-top:0}
 .chk.fol{margin-left:18px;border-left:2px solid var(--am);padding-left:10px}
@@ -757,7 +758,7 @@ function download(name, text, type) {
 function menu() {
   openSheet(`<h3>Menu</h3>
   <div class="mh">Start of day</div>
-  <div class="mi" style="cursor:default">Do you have the P2A-Helper skill in Copilot?<div class="opts" style="margin-top:6px"><button class="opt ${hasSkill() ? 'on' : ''}" data-m="skill1">Yes, I have it</button><button class="opt ${hasSkill() ? '' : 'on'}" data-m="skill0">No skills for me</button></div></div>
+  <div class="mi" style="cursor:default">Do you have the P2A-Helper skill in Copilot?<div class="opts" style="margin-top:6px"><button class="opt pick ${hasSkill() ? 'sel' : ''}" aria-pressed="${hasSkill()}" data-m="skill1">${hasSkill() ? '✓ ' : ''}Yes, I have it</button><button class="opt pick ${hasSkill() ? '' : 'sel'}" aria-pressed="${!hasSkill()}" data-m="skill0">${hasSkill() ? '' : '✓ '}No skills for me</button></div></div>
   ${!hasSkill() ? `<button class="mi" data-m="sumprompt">① Copy summary prompt<small>Open the member's email in Outlook, open Copilot, paste this. Then paste Copilot's answer in the case's message box. Reply prompts carry their own rules.</small></button>` : ''}
   ${hasSkill() ? (() => { const h = helperState(); return `<button class="mi" data-m="start">${h.p ? '' : '<span class="upd-dot"></span>'}① Copy P2A-Helper instructions<small>${h.p ? 'Your skill has the latest copy you made.' : 'Changed since your last copy: replace the skill\'s instructions.'} ${Object.keys(TPL).length} templates, ${SOPS.length} SOPs.</small></button>`; })() : ''}
   <button class="mi" data-m="plines">Prompt lines<small>See the parts of the reply prompt and add your own one-liner to any part.${PL.filter(p => plx(p.k)).length ? ' ' + PL.filter(p => plx(p.k)).length + ' added.' : ''}</small></button>
