@@ -2,15 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P2A Demo Hub</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1b26'/%3E%3Cpath d='M16 6l9 10-9 10-9-10z' fill='%235BC2E7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fa;--card:#fff;--ink:#1f2933;--mut:#5f6b76;--line:#dde3e8;--cyan:#5BC2E7;--cyan-dk:#2f8fb5;--nav:#0d1b26;--ok:#1f8a4c;--warn:#b26b00;--soft:#eef7fb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f161d;--card:#16212b;--ink:#e6edf3;--mut:#9aa7b2;--line:#26333f;--cyan-dk:#7fd0ee;--ok:#4cc47f;--warn:#f0a840;--soft:#132a36}}
+:root{--bg:#F7F9FB;--card:#fff;--ink:#2D3748;--title:#1A202C;--mut:#5F6B7A;--line:#E2E8F0;--cyan:#5BC2E7;--cyan-dk:#0A6490;--nav:#0D131A;--ok:#27A063;--warn:#8A5A00;--soft:#EAF6FB}
+@media (prefers-color-scheme:dark){:root{--bg:#131B24;--card:#1A242F;--ink:#B8C4D0;--title:#E6EDF3;--mut:#93A1AF;--line:#2A3644;--cyan-dk:#5BC2E7;--ok:#59C98B;--warn:#E8B855;--soft:#15303D}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--nav);color:#fff;padding:18px 16px}
-header .in{max-width:1700px;margin:0 auto}
-header h1{margin:0;font-size:20px;letter-spacing:.04em}header p{margin:4px 0 0;color:#b9c6d1;font-size:14px}
-main{max-width:1700px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--nav);color:#fff;padding:20px 0 18px;border-bottom:4px solid var(--cyan)}
+header .in{max-width:1180px;margin:0 auto;padding:0 16px}
+header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:10px}.evo{display:inline-block;background:var(--cyan);color:var(--nav);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:lowercase;border-radius:7px;padding:2px 9px 3px}header p{margin:4px 0 0;color:#b9c6d1;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:14px}
 .launch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 a.tool{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
 a.tool:hover{border-color:var(--cyan)}
@@ -81,12 +82,12 @@ h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08
 .stat .l{color:var(--mut);font-size:13px}
 .stat .n .up{color:var(--ok)}
 details.sub{background:var(--bg)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px}
-summary{cursor:pointer;padding:13px 16px;font-weight:650;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(13,19,26,.04)}details[open]{border-color:color-mix(in srgb,var(--cyan) 45%,var(--line))}
+summary{cursor:pointer;padding:14px 18px;font-weight:650;font-size:16px;color:var(--title);list-style:none;display:flex;align-items:center;gap:10px}summary>.min{margin-left:auto;font-weight:500}summary::after{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px;line-height:1}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--cyan-dk);font-weight:700}
 details[open]>summary::after{content:"–"}
-details .b{padding:0 16px 14px}
+details .b{padding:0 18px 16px}
 ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}
 .min{color:var(--mut);font-size:13px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -96,9 +97,9 @@ tr.pick td:first-child{font-weight:700;color:var(--cyan-dk)}
 .note{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
 .q{font-weight:650;margin-top:10px}
 .wrap{overflow-x:auto}
-footer{max-width:1700px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12px}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12px}
 </style></head><body>
-<header><div class="in"><h1>◆ P2A Demo Hub</h1><p>Meeting prep, results and every tool in one place. No member details on this page.</p></div></header>
+<header><div class="in"><h1><span class="evo">evo</span>P2A Demo Hub</h1><p>Meeting prep, results and every tool in one place. No member details on this page.</p></div></header>
 <main>
 
 <h2 class="grp">Start here: AI for the team</h2>
