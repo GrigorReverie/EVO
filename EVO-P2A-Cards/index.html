@@ -190,6 +190,7 @@ const getLinks = () => ls.get('links', []);
 function loadLib() {
   TKT = Object.assign({}, BUILT.tickets || {});
   TPL = Object.assign({}, BUILT.templates, ls.get('tpl', {}));
+  ls.get('goneTpl', []).forEach(t => { delete TPL[t]; }); // 2.2 fix: templates the admin deleted or retired in the master
   const mine = ls.get('sops', []);
   const hid = ls.get('hiddenBuilt', []); // 1.19: uploads are never hidden; a built-in is hidden only when the agent says an upload replaces it
   SOPS = BUILT.sops.filter(s => !hid.includes(s.title) && !mine.some(m => m.title === s.title)).concat(mine);
@@ -935,7 +936,7 @@ function walkT2(n, fn, seen = new Set()) { if (!n || typeof n !== 'object' || se
 // the admin renamed things: rename this card's own copies first, so nothing is duplicated or left pointing at an old name
 function applyRenames(list) {
   if (!list.length) return 0; let n = 0;
-  ls.set('backup', Object.assign(setupObj(true), { master: ls.get('master', null), tplEd: ls.get('tplEd', {}) })); PENDM.backed = true;
+  ls.set('backup', Object.assign(setupObj(true), { master: ls.get('master', null), tplEd: ls.get('tplEd', {}), hiddenBuilt: ls.get('hiddenBuilt', []), goneTpl: ls.get('goneTpl', []) })); PENDM.backed = true;
   let tpl = ls.get('tpl', {}), at = ls.get('tplAt', {}), ed = ls.get('tplEd', {}), mine = ls.get('sops', []), H = ls.get('sopHist', {}), hid = ls.get('hiddenBuilt', []), S = getStd();
   list.forEach(r => {
     if (r.k === 'tpl') { [tpl, at, ed].forEach(o => { if (r.from in o && !(r.to in o)) { o[r.to] = o[r.from]; delete o[r.from]; n++; } });
@@ -991,7 +992,7 @@ function setupDiff(d) {
 }
 function previewView() {
   const ST = { new: 'New', over: 'Will overwrite', same: 'Same' }, cats = [...new Set(PEND.map(i => i.cat))];
-  openSheet((PENDM ? `<h3>Master library v${PENDM.n}</h3><p class="muted">${PENDM.note ? '“' + esc(PENDM.note) + '”. ' : ''}${PENDM.renames ? 'The admin renamed some items; your copies were renamed to match (' + PENDM.renames + ' change' + (PENDM.renames > 1 ? 's' : '') + '). ' : ''}${PENDM.older ? '<b>This is older than the v' + PENDM.older + ' you have.</b> ' : ''}New and changed items are ticked: the admin's copy replaces yours. Untick anything you want to keep as it is. Your setup is saved first, so you can undo.</p>` : `<h3>What is in this setup</h3><p class="muted">New items are ticked. Items that would overwrite yours are not ticked: tick them only if you want them to replace yours. Your current setup is saved first, so you can undo.</p>`) + `
+  openSheet((PENDM ? `<h3>Master library v${PENDM.n}</h3><p class="muted">${PENDM.note ? '“' + esc(PENDM.note) + '”. ' : ''}${PENDM.renames ? 'The admin renamed some items; your copies were renamed to match (' + PENDM.renames + ' change' + (PENDM.renames > 1 ? 's' : '') + '). ' : ''}${PENDM.older ? '<b>This is older than the v' + PENDM.older + ' you have.</b> ' : ''}${(() => { const rm = PENDM.removed || {}; const n = (rm.sop || []).filter(t => SOPS.some(s => s.title === t)).length + (rm.tpl || []).filter(t => TPL[t] != null).length + (rm.std || []).filter(t => getStd().some(s => s.name === t)).length; return n ? '<b>The admin removed ' + n + ' item' + (n > 1 ? 's' : '') + '; ' + (n > 1 ? 'they leave' : 'it leaves') + ' your card.</b> ' : ''; })()}New and changed items are ticked: the admin's copy replaces yours. Untick anything you want to keep as it is. Your setup is saved first, so you can undo.</p>` : `<h3>What is in this setup</h3><p class="muted">New items are ticked. Items that would overwrite yours are not ticked: tick them only if you want them to replace yours. Your current setup is saved first, so you can undo.</p>`) + `
   ${cats.map(ct => `<details class="lg" open><summary>${esc(ct)} <span class="pill">${PEND.filter(i => i.cat === ct && i.st === 'new').length} new${PEND.some(i => i.cat === ct && i.st === 'over') ? ' · ' + PEND.filter(i => i.cat === ct && i.st === 'over').length + ' overwrite' : ''}</span></summary>${PEND.map((i, n) => i.cat !== ct ? '' : `<label class="rl ${i.st === 'same' ? 'off' : ''}"><input type="checkbox" data-pk="${n}" ${i.st === 'new' || (PENDM && i.st === 'over') ? 'checked' : ''} ${i.st === 'same' ? 'disabled' : ''}><span class="tx">${esc(i.label)} <span class="st ${i.st}">${ST[i.st]}</span></span></label>`).join('')}</details>`).join('') || '<p class="muted">Nothing in it.</p>'}
   <div class="opts"><button class="btn pri" data-m="pkgo">${PENDM ? 'Update to master v' + PENDM.n : 'Add selected'}</button><button class="btn ghost" data-m="${PENDM ? 'admin' : 'share'}">Back</button></div>`);
 }
@@ -1001,23 +1002,27 @@ function loadSetup(t) {
   PEND = setupDiff(d); previewView(); return '';
 }
 function applyPend() {
-  if (!(PENDM && PENDM.backed)) ls.set('backup', Object.assign(setupObj(true), { master: ls.get('master', null), tplEd: ls.get('tplEd', {}) }));
+  if (!(PENDM && PENDM.backed)) ls.set('backup', Object.assign(setupObj(true), { master: ls.get('master', null), tplEd: ls.get('tplEd', {}), hiddenBuilt: ls.get('hiddenBuilt', []), goneTpl: ls.get('goneTpl', []) }));
   const now = Date.now(), pick = PEND.filter((i, n) => { const el = document.querySelector(`[data-pk="${n}"]`); return el && el.checked; });
   const mine = ls.get('sops', []), tpl = ls.get('tpl', {}), tplAt = ls.get('tplAt', {}), S = getStd(), L = getLinks(), log = ls.get('log', []);
   pick.forEach(i => {
     if (i.cat === 'SOPs') { const x = Object.assign({}, i.val, { id: 'imp-' + i.val.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), added: now }); const k = mine.findIndex(m => m.title === x.title); if (k >= 0) mine[k] = x; else mine.push(x); }
-    if (i.cat === 'Email templates') { tpl[i.label] = i.val; tplAt[i.label] = now; }
+    if (i.cat === 'Email templates') { tpl[i.label] = i.val; tplAt[i.label] = now; const g = ls.get('goneTpl', []); if (g.includes(i.label)) ls.set('goneTpl', g.filter(x => x !== i.label)); }
     if (i.cat === 'Ticket formats') { const x = Object.assign({}, i.val, { at: now }); const k = S.findIndex(m => m.name === x.name); if (k >= 0) S[k] = x; else S.push(x); }
     if (i.cat === 'Links') { const x = { l: String(i.val.l || ''), u: String(i.val.u || ''), w: String(i.val.w || ''), at: now }; const k = L.findIndex(m => (m.l || m.u) === (x.l || x.u)); if (k >= 0) L[k] = x; else L.push(x); }
     if (i.cat === 'Case log') log.push(...i.val);
   });
+  let nGone = 0; if (PENDM && PENDM.removed) { const rm = PENDM.removed; // 2.2 fix: drop what the admin retired or deleted
+    (rm.sop || []).forEach(t => { const k = mine.findIndex(m => m.title === t); if (k >= 0) { mine.splice(k, 1); nGone++; } if (BUILT.sops.some(x => x.title === t)) { const H = ls.get('hiddenBuilt', []); if (!H.includes(t)) { H.push(t); ls.set('hiddenBuilt', H); nGone++; } } });
+    (rm.tpl || []).forEach(t => { if (t in tpl) { delete tpl[t]; nGone++; } if (BUILT.templates[t] != null) { const g = ls.get('goneTpl', []); if (!g.includes(t)) { g.push(t); ls.set('goneTpl', g); nGone++; } } });
+    (rm.std || []).forEach(t => { const k = S.findIndex(m => m.name === t); if (k >= 0) { S.splice(k, 1); nGone++; } }); }
   ls.set('sops', mine); ls.set('tpl', tpl); ls.set('tplAt', tplAt); ls.set('std', S); ls.set('links', L); ls.set('log', log);
   if (PENDM) { ls.set('master', { n: PENDM.n, note: PENDM.note, at: Date.now() }); if (PENDM.groups) { ls.set('tplGroups', PENDM.groups); Object.assign(TPLGROUP, PENDM.groups); } const ed = ls.get('tplEd', {}); pick.filter(i => i.cat === 'Email templates').forEach(i => delete ed[i.label]); ls.set('tplEd', ed); }
   PEND = null; PENDM = null; loadLib(); render(); return pick.length;
 }
 function undoLoad() { const b = ls.get('backup', null); if (!b) return false;
   ls.set('sops', b.sops || []); ls.set('tpl', b.tpl || {}); ls.set('tplAt', b.tplAt || {}); ls.set('std', b.std || SEED_STD); ls.set('links', b.links || []); if (b.log) ls.set('log', b.log);
-  if ('master' in b) ls.set('master', b.master); if (b.tplEd) ls.set('tplEd', b.tplEd); ls.set('backup', null); loadLib(); render(); return true; }
+  if ('master' in b) ls.set('master', b.master); if (b.hiddenBuilt) ls.set('hiddenBuilt', b.hiddenBuilt); if (b.goneTpl) ls.set('goneTpl', b.goneTpl); if (b.tplEd) ls.set('tplEd', b.tplEd); ls.set('backup', null); loadLib(); render(); return true; }
 
 /* ---------- events ---------- */
 document.addEventListener('change', e => { if (e.target && e.target.id === 'msf' && e.target.files[0]) e.target.files[0].text().then(t => { const a = $('msin'); if (a) a.value = t; const err = loadMaster(t); if (err) adminView(err); }); });
