@@ -18,6 +18,13 @@ a.tool b{display:block;font-size:16px}a.tool span{color:var(--mut);font-size:13p
 a.tool.test{border-left-color:var(--warn)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--cyan-dk);margin-left:6px;vertical-align:2px}
 .tag.t{color:var(--warn)}
+.purpose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cyan);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:4px}.ph b{font-size:18px}
+.pc .lead{margin:6px 0 4px}.pc ul{margin:4px 0 8px;font-size:14px}
+.pc .lib{font-size:13px;color:var(--mut);margin:auto 0 10px}
+a.go{display:block;text-align:center;background:var(--cyan-dk);color:#fff;text-decoration:none;font-weight:650;padding:10px;border-radius:8px}
+@media (prefers-color-scheme:dark){a.go{color:#06202a}}
 h2.grp{margin:8px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -44,14 +51,32 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 <header><div class="in"><h1>◆ P2A Demo Hub</h1><p>Meeting prep, results and every tool in one place. No member details on this page.</p></div></header>
 <main>
 
-<h2 class="grp">Open a tool</h2>
-<div class="launch">
-  <a class="tool" href="../EVO-Agent-Card/" target="_blank" rel="noopener"><b>Agent card <span class="tag">1.27 · demo</span></b><span>Steps, reply and ticket for each case</span></a>
-  <a class="tool" href="../EVO-SOP-Builder/" target="_blank" rel="noopener"><b>SOP Builder <span class="tag">4.x</span></b><span>Build or edit an SOP, download the file</span></a>
-  <a class="tool test" href="../EVO-P2A-Cards/" target="_blank" rel="noopener"><b>P2A Cards <span class="tag t">2.2 · test</span></b><span>Agent card that loads the master library</span></a>
-  <a class="tool test" href="../EVO-Cards-SOP-Builder/" target="_blank" rel="noopener"><b>Cards SOP Builder <span class="tag t">5.0 · test</span></b><span>Edit SOPs straight from the master</span></a>
-  <a class="tool test" href="../EVO-Assets-Tracker/" target="_blank" rel="noopener"><b>Assets Tracker <span class="tag t">1.1 · test</span></b><span>Admin: versions, feedback, merges, case logs</span></a>
-  <a class="tool" href="../EVO-P2A-Preview/" target="_blank" rel="noopener"><b>P2A Preview <span class="tag">older</span></b><span>The earlier full P2A app</span></a>
+<h2 class="grp">The two tools I'm demoing</h2>
+<div class="purpose">
+  <section class="pc">
+    <div class="ph"><b>P2A Cards</b><span class="tag">2.2</span></div>
+    <p class="lead">The agent's helper beside Outlook. Paste the member's case summary and it walks you to the right answer.</p>
+    <ul>
+      <li>Picks the right SOP and shows the steps as quick questions</li>
+      <li>Builds a copy-ready reply from approved templates</li>
+      <li>Builds the ticket in the exact back-office format, dates filled in</li>
+      <li>Times each case and asks "right first time?" so SOPs improve from real work</li>
+    </ul>
+    <p class="lib">Library built in: 2 SOPs, 83 email templates, 10 ticket formats</p>
+    <a class="go" href="../EVO-P2A-Cards/" target="_blank" rel="noopener">Open P2A Cards →</a>
+  </section>
+  <section class="pc">
+    <div class="ph"><b>P2A Cards SOP Builder</b><span class="tag">5.0</span></div>
+    <p class="lead">Where SOPs are made. Turns a Confluence procedure into a simple question tree the card can follow.</p>
+    <ul>
+      <li>Draw the SOP as a diagram: questions, checks, outcomes</li>
+      <li>Link each outcome to its email template and ticket</li>
+      <li>"Try a case" tests the SOP before agents use it</li>
+      <li>Download the SOP and it drops straight into P2A Cards</li>
+    </ul>
+    <p class="lib">Library built in: both SOPs from P2A Cards, ready to open</p>
+    <a class="go" href="../EVO-Cards-SOP-Builder/" target="_blank" rel="noopener">Open SOP Builder →</a>
+  </section>
 </div>
 
 <h2 class="grp">The headline</h2>
@@ -71,7 +96,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 <li><b>The numbers</b> <span class="min">1 min</span>: the headline above, with the caveat.</li>
 <li><b>The feedback loop</b> <span class="min">1 min</span>: the case log caught a wrong ticket, a duplicate SOP and a template, and they were fixed the same day.</li>
 <li><b>Where AI can help the team</b> <span class="min">3 min</span>: the three picks below.</li>
-<li><b>What's next</b> <span class="min">1 min</span>: admins keep one master library (Assets Tracker) and agents load it (P2A Cards). Describe it, don't demo it.</li>
+<li><b>What's next</b> <span class="min">1 min</span>: admins keep one master library and agents load it into P2A Cards. Describe it, don't demo it.</li>
 <li><b>The ask</b>: a 2-week pilot with 2 or 3 agents on Non-BC and approvals, plus protected time to build.</li>
 </ol>
 <div class="note">Use made-up details only on screen (Alex Sample, @example.com). Never show a real member email.</div>
