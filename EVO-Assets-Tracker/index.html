@@ -88,7 +88,7 @@ details.grp{border-top:1px solid var(--line);padding:2px 0}details.grp>summary{p
 <script>
 (() => {
 'use strict';
-const VER = '1.1';
+const VER = '1.2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = {
@@ -133,6 +133,7 @@ load();
 const curV = (k, t) => { const a = A[k][t]; return a && a.versions.find(v => v.n === a.cur); };
 const curData = (k, t) => { const v = curV(k, t); return v ? v.data : null; };
 const titles = k => Object.keys(A[k]).sort((a, b) => a.localeCompare(b));
+const listTitles = k => [...new Set(titles(k).concat(P.filter(p => p.kind === k && p.status === 'open' && !A[k][p.title]).map(p => p.title)))].sort((a, b) => a.localeCompare(b));
 const openProps = (k, t) => P.filter(p => p.kind === k && (t == null || p.title === t) && p.status === 'open');
 function addVersion(k, t, data, note, by, from) {
   const a = A[k][t] = A[k][t] || { versions: [], cur: 0 };
@@ -371,21 +372,22 @@ function stats(k, t) {
 }
 let TV = ls.get('tv', 'group'), GOPEN = new Set();
 function hitOf(k, t) { if (!q) return { ok: true }; const ql = q.toLowerCase().trim(), words = ql.split(/\s+/);
-  const name = (t + ' ' + (A[k][t].was || []).join(' ')).toLowerCase(); if (words.every(w => name.includes(w))) return { ok: true };
-  const body = k === 'tpl' ? String(curData(k, t) || '') : k === 'std' ? String((curData(k, t) || {}).lines || '') : JSON.stringify(curData(k, t) || {});
+  const name = (t + ' ' + (((A[k][t] || {}).was) || []).join(' ')).toLowerCase(); if (words.every(w => name.includes(w))) return { ok: true };
+  const nd = A[k][t] ? curData(k, t) : (openProps(k, t)[0] || {}).data; const body = k === 'tpl' ? String(nd || '') : k === 'std' ? String((nd || {}).lines || '') : JSON.stringify(nd || {});
   if (!words.every(w => (name + ' ' + body.toLowerCase()).includes(w))) return { ok: false };
   const line = body.split(/\n|(?<=[.!?])\s+/).find(l => l.toLowerCase().includes(words[0])) || ''; return { ok: true, snip: line.trim().slice(0, 110) }; }
-function liHtml(k, t, h) { const a = A[k][t], v = curV(k, t) || {}, st = stats(k, t), np = openProps(k, t).length;
+function liHtml(k, t, h) { if (!A[k][t]) { const ps = openProps(k, t); return `<div class="li ${sel[k] === t ? 'on' : ''}" data-sel="${esc(t)}"><b>${esc(t)}</b><small><span class="pill grn">New</span> proposed by ${esc([...new Set(ps.map(p => p.from))].join(', '))} · <span class="pill amb">to review</span></small></div>`; }
+  const a = A[k][t], v = curV(k, t) || {}, st = stats(k, t), np = openProps(k, t).length;
   return `<div class="li ${sel[k] === t ? 'on' : ''} ${a.removed ? 'gone' : ''}" data-sel="${esc(t)}"><b>${esc(t)}</b><small>v${a.cur} · ${fday(v.at)}${st.yes + st.no ? ` · 👍 ${st.yes}` : ''}${st.no ? ` · fixed ${st.no}` : ''}${st.flags ? ` · ⚑ ${st.flags}` : ''}${np ? ` · <span class="pill amb">${np} proposal${np > 1 ? 's' : ''}</span>` : ''}${a.removed ? ' · removed from master' : ''}${a.was && a.was.length ? ' · was ' + esc(a.was[a.was.length - 1]) : ''}</small>${h && h.snip ? `<small class="snip">“…${esc(h.snip)}…”</small>` : ''}</div>`; }
 function tplGroupsHtml(L, H) {
   const groups = {}; const add = (g, t) => (groups[g] = groups[g] || []).push(t);
   if (TV === 'sop') { const used = new Set(); titles('sop').filter(s => !A.sop[s].removed).forEach(s => { const d = curData('sop', s); L.forEach(t => { if (tplRefs(d, t)) { add('SOP: ' + s, t); used.add(t); } }); }); L.filter(t => !used.has(t)).forEach(t => add('Not used by any SOP', t)); }
-  else L.forEach(t => add(A.tpl[t].group || 'Other', t));
+  else L.forEach(t => add(A.tpl[t] ? (A.tpl[t].group || 'Other') : 'New (to review)', t));
   const names = Object.keys(groups).sort((a, b) => (a === 'Not used by any SOP') - (b === 'Not used by any SOP') || a.localeCompare(b));
   return names.map(g => { const open = q || GOPEN.has(g) || groups[g].includes(sel.tpl) || groups[g].some(t => openProps('tpl', t).length);
     return `<details class="grp" data-g="${esc(g)}" ${open ? 'open' : ''}><summary><b>${esc(g)}</b> <span class="pill gry">${groups[g].length}</span>${groups[g].some(t => openProps('tpl', t).length) ? ' <span class="pill amb">review</span>' : ''}</summary>${groups[g].map(t => liHtml('tpl', t, H[t])).join('')}</details>`; }).join(''); }
 function listCard(k) {
-  const H = {}; const L = titles(k).filter(t => { const h = hitOf(k, t); H[t] = h; return h.ok; });
+  const H = {}; const L = listTitles(k).filter(t => { const h = hitOf(k, t); H[t] = h; return h.ok; });
   L.sort((a, b) => (openProps(k, b).length - openProps(k, a).length) || ((A[k][a].removed ? 1 : 0) - (A[k][b].removed ? 1 : 0)) || a.localeCompare(b));
   return `<div class="card"><input class="srch" id="q" placeholder="${k === 'tpl' ? 'Search names and words in the text' : 'Search ' + (k === 'sop' ? 'SOPs' : KINDS[k].toLowerCase())}" value="${esc(q)}">
   ${k === 'tpl' ? `<div class="seg" role="group" aria-label="Group templates by">${[['group', 'By group'], ['sop', 'By SOP'], ['az', 'A–Z']].map(([v, l]) => `<button class="${TV === v ? 'on' : ''}" data-tv="${v}">${l}</button>`).join('')}</div>` : ''}
@@ -505,13 +507,19 @@ function repPage() {
   <div class="card"><h2>Master versions</h2>${M.length ? `<table><tr><th>Version</th><th>Published</th><th>Note</th><th>Contents</th></tr>${M.slice().reverse().map(m => `<tr><td>v${m.n}</td><td class="n">${fdt(m.at)}</td><td>${esc(m.note)}</td><td class="small">${m.counts}</td></tr>`).join('')}</table>` : '<div class="muted">Not published yet. “Publish master” makes one file agents load in P2A Cards.</div>'}</div>
   ${LINKS.length ? `<div class="card"><h2>Links agents use <span class="muted small">go into the master as they are</span></h2>${LINKS.map(l => `<div>${esc(l.l || l.u)} <span class="muted small">${esc(l.u)}${l.w ? ' · shows for ' + esc(l.w) : ''} · ${esc(l.from || '')}</span></div>`).join('')}</div>` : ''}</div>`;
 }
+function newCard(k, t) { // 1.2: a brand-new SOP, template or ticket format someone uploaded: review it before it joins the library
+  return `<div class="card"><h2>${esc(t)} <span class="pill grn">New ${ONE[k]}</span><span class="pill amb">to review</span></h2><p class="muted small">Not in the library yet. Add it to make it v1 (it goes out with the next master), or dismiss it.</p>
+  ${openProps(k, t).map(p => `<div class="prop open"><div class="vline"><b>${esc(p.from)}</b><span class="muted small">${fdt(p.at)}</span></div>
+   ${k === 'sop' ? sopPreview(p.data) : `<div class="prev">${esc(textOf(k, p.data))}</div>`}
+   <div class="opts"><button class="btn pri" data-x="padd" data-p="${p.id}">Add to the library</button><button class="btn" data-x="pkeep" data-p="${p.id}">Dismiss</button></div></div>`).join('')}</div>`;
+}
 function render() {
   top();
   if (tab === 'log') return logPage();
   if (tab === 'rep') return repPage();
-  const k = tab; if (!sel[k] || !A[k][sel[k]]) sel[k] = titles(k).sort((a, b) => openProps(k, b).length - openProps(k, a).length)[0] || null;
+  const k = tab; if (!sel[k] || !(A[k][sel[k]] || openProps(k, sel[k]).length)) sel[k] = listTitles(k).sort((a, b) => openProps(k, b).length - openProps(k, a).length)[0] || null;
   const t = sel[k];
-  $('main').innerHTML = `<div class="col">${listCard(k)}</div><div class="col">${t ? versionsCard(k, t) + mergeCard(k, t) + feedbackCard(k, t) : '<div class="card empty">Nothing here yet.</div>'}</div>`;
+  $('main').innerHTML = `<div class="col">${listCard(k)}</div><div class="col">${!t ? '<div class="card empty">Nothing here yet.</div>' : !A[k][t] ? newCard(k, t) : versionsCard(k, t) + mergeCard(k, t) + feedbackCard(k, t)}</div>`;
   const qi = $('q'); if (qi) qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; render(); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
@@ -626,6 +634,7 @@ document.addEventListener('click', e => {
   if (x === 'restore') { keep(); A[k][t].removed = false; save(); render(); return toast('Back in the master', undoSnap); }
   if (x === 'usev') { keep(); const v = A[k][t].versions.find(z => z.n === +d.n); addVersion(k, t, v.data, 'Back to v' + v.n); viewV = null; save(); render(); return toast('v' + v.n + ' is in use again (saved as v' + A[k][t].cur + ')', undoSnap); }
   const P1 = d.p ? P.find(z => z.id === d.p) : null;
+  if (x === 'padd' && P1) { keep(); addVersion(k, t, P1.data, 'New from ' + P1.from, 'Admin', [P1.from]); if (k === 'tpl') A.tpl[t].group = A.tpl[t].group || 'Other'; P.filter(p => p.kind === k && p.title === t && p.status === 'open' && p !== P1).forEach(p => { if (same(p.data, P1.data)) p.status = 'used'; }); P1.status = 'used'; save(); render(); return toast('Added ' + t + ' as v1', undoSnap); }
   if (x === 'puse' && P1) { keep(); addVersion(k, t, P1.data, 'From ' + P1.from, 'Admin', [P1.from]); P1.status = 'used'; save(); render(); return toast('Saved v' + A[k][t].cur + ' from ' + P1.from, undoSnap); }
   if (x === 'pkeep' && P1) { keep(); P1.status = 'kept'; save(); render(); return toast('Kept current. Proposal closed.', undoSnap); }
   if (x === 'padapt' && P1) return editDlg(k, t, textOf(k, P1.data).replace(/^SOP:.*\nWhen:.*\n\n/, ''), 'Adapted from ' + P1.from, [P1]);
