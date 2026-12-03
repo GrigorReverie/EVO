@@ -56,6 +56,45 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 <header><div class="in"><h1>◆ P2A Demo Hub</h1><p>Meeting prep, results and every tool in one place. No member details on this page.</p></div></header>
 <main>
 
+<h2 class="grp">Start here: AI for the team</h2>
+<details open><summary>What can we use AI for? <span class="min">10 ideas</span></summary><div class="b">
+<p style="margin:4px 0 8px">All use tools we already have (Copilot, Rovo). No member data goes to outside AI. <b>Bold rows = the three to pitch.</b></p>
+<div class="wrap"><table>
+<tr><th>#</th><th>Idea</th><th>Value</th><th>Effort</th></tr>
+<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Quick wins: Copilot and Rovo, no build</td></tr>
+<tr class="pick"><td>1</td><td><b>Copilot thread summary before replying: issue, what was sent, what is missing</b></td><td>Less reading on long threads</td><td>Low</td></tr>
+<tr><td>2</td><td>Copilot tone and clarity check on replies (calm, plain language, nothing missed)</td><td>Fewer complaints and follow-ups</td><td>Low</td></tr>
+<tr><td>3</td><td>Copilot translation of member emails and replies in other languages</td><td>No waiting for a colleague who speaks it</td><td>Low</td></tr>
+<tr><td>4</td><td>Rovo answers policy questions from Confluence</td><td>Fewer "ask a lead" moments</td><td>Low</td></tr>
+<tr class="pick"><td>5</td><td><b>Weekly contact-reason report from Copilot (counts only)</b></td><td>See where team time goes, plan staffing</td><td>Low</td></tr>
+<tr><td>6</td><td>Copilot recaps team meetings and huddles with action items</td><td>Nobody loses decisions or tasks</td><td>Low</td></tr>
+<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Bigger bets: need time or sign-off</td></tr>
+<tr><td>7</td><td>Rovo Confluence health check: stale, duplicate or conflicting pages</td><td>One source of truth that stays true</td><td>Low to medium</td></tr>
+<tr class="pick"><td>8</td><td><b>Help-centre and FAQ updates drafted from the top repeated questions</b></td><td>Fewer contacts in the first place</td><td>Medium</td></tr>
+<tr><td>9</td><td>Early warning: Copilot flags long or frustrated threads for a lead to review</td><td>Catch escalations before they become complaints</td><td>Medium</td></tr>
+<tr><td>10</td><td>AI "member" role-play for training new agents on made-up cases</td><td>Faster onboarding, no risk</td><td>Medium</td></tr>
+</table></div>
+</div></details>
+
+<details open><summary>AI in action: what my sent mail shows <span class="min">Copilot, 30 days</span></summary><div class="b">
+<p style="margin:4px 0 10px">I asked Copilot to sort my own sent emails from the last 30 days by topic, and to say which members wrote back and why. It took minutes and used counts only, no names. This is what idea 5 above (the weekly contact-reason report) would give the whole team.</p>
+<div class="stats" style="margin-bottom:12px">
+  <div class="stat"><div class="n">~300</div><div class="l">emails I sent in 30 days</div></div>
+  <div class="stat"><div class="n">~2/3</div><div class="l">were licence, eligibility or registration</div></div>
+  <div class="stat"><div class="n">1 in 10</div><div class="l">members wrote back, mostly for missing info</div></div>
+</div>
+<div class="bars">
+<div class="br"><span class="bl">Licence & eligibility</span><span class="bt"><i style="width:100%"></i></span><span class="bv">41%</span></div>
+<div class="br"><span class="bl">Registration & approval</span><span class="bt"><i style="width:37%"></i></span><span class="bv">15%</span></div>
+<div class="br"><span class="bl">Billing & cancellation</span><span class="bt"><i style="width:32%"></i></span><span class="bv">13%</span></div>
+<div class="br"><span class="bl">Suspension & reactivation</span><span class="bt"><i style="width:29%"></i></span><span class="bv">12%</span></div>
+<div class="br"><span class="bl">Everything else</span><span class="bt"><i style="width:46%"></i></span><span class="bv">19%</span></div>
+</div>
+<p style="margin:10px 0 0;font-size:14px">Write-backs are highest on reactivation (about 1 in 5) and eligibility (about 1 in 6).</p>
+<div class="note">What it tells us: the biggest topic is also one of the most repeated, so one reply that asks for everything at once saves a second round. That's where P2A Cards started. Numbers are Copilot estimates, not exact counts.</div>
+</div></details>
+
+
 <h2 class="grp">The tools I'm demoing</h2>
 <div class="purpose">
   <section class="pc">
@@ -107,53 +146,16 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-s
 
 <details open><summary>Run order <span class="min">~20 min</span></summary><div class="b">
 <ol>
-<li><b>The problem</b> <span class="min">1 min</span>: open "AI in action". About 2/3 of my email is licence, eligibility and registration. About 1 in 10 members write back because something was missing.</li>
+<li><b>What can we use AI for?</b> <span class="min">5 min</span>: the ideas list, then the three picks.</li>
+<li><b>AI in action</b> <span class="min">2 min</span>: Copilot read a month of my sent mail in minutes. About 2/3 is licence, eligibility and registration; 1 in 10 members write back.</li>
 <li><b>Demo case 1: Visitor</b> <span class="min">2 min</span>: paste the summary, the SOP is picked, tick the answers, copy the reply, copy the ticket (no end date, status PENDING).</li>
 <li><b>Demo case 2: Student with study permit</b> <span class="min">3 min</span>: exemption ticket with Reason Student and the end date filled in as YYYY-MM-DD.</li>
-<li><b>The numbers</b> <span class="min">1 min</span>: the headline above, with the old-way 2:30 as context.</li>
+<li><b>The numbers</b> <span class="min">1 min</span>: the headline, with the old-way 2:30 as context.</li>
 <li><b>The feedback loop</b> <span class="min">1 min</span>: the case log caught a wrong ticket, a duplicate SOP and a template, and they were fixed the same day.</li>
-<li><b>Extra: AI ideas for the team</b> <span class="min">3 min</span>: separate from P2A, the three picks in the ideas section.</li>
 <li><b>What's next</b> <span class="min">1 min</span>: the Assets Tracker. Admins keep one master library and agents load it into P2A Cards.</li>
 <li><b>The ask</b>: a 2-week pilot with 2 or 3 agents on Non-BC and approvals, plus protected time to build.</li>
 </ol>
 <div class="note">Use made-up details only on screen (Alex Sample, @example.com). Never show a real member email.</div>
-</div></details>
-
-<details open><summary>AI in action: what my sent mail shows <span class="min">Copilot, 30 days</span></summary><div class="b">
-<p style="margin:4px 0 10px">I asked Copilot to sort my own sent emails from the last 30 days by topic, and to say which members wrote back and why. It took minutes and used counts only, no names. This is what idea 5 (the weekly contact-reason report) would give the whole team.</p>
-<div class="stats" style="margin-bottom:12px">
-  <div class="stat"><div class="n">~300</div><div class="l">emails I sent in 30 days</div></div>
-  <div class="stat"><div class="n">~2/3</div><div class="l">were licence, eligibility or registration</div></div>
-  <div class="stat"><div class="n">1 in 10</div><div class="l">members wrote back, mostly for missing info</div></div>
-</div>
-<div class="bars">
-<div class="br"><span class="bl">Licence & eligibility</span><span class="bt"><i style="width:100%"></i></span><span class="bv">41%</span></div>
-<div class="br"><span class="bl">Registration & approval</span><span class="bt"><i style="width:37%"></i></span><span class="bv">15%</span></div>
-<div class="br"><span class="bl">Billing & cancellation</span><span class="bt"><i style="width:32%"></i></span><span class="bv">13%</span></div>
-<div class="br"><span class="bl">Suspension & reactivation</span><span class="bt"><i style="width:29%"></i></span><span class="bv">12%</span></div>
-<div class="br"><span class="bl">Everything else</span><span class="bt"><i style="width:46%"></i></span><span class="bv">19%</span></div>
-</div>
-<p style="margin:10px 0 0;font-size:14px">Write-backs are highest on reactivation (about 1 in 5) and eligibility (about 1 in 6).</p>
-<div class="note">What it tells us: the biggest topic is also one of the most repeated, so one reply that asks for everything at once saves a second round. That's where P2A Cards started. Numbers are Copilot estimates, not exact counts.</div>
-</div></details>
-
-<details><summary>Extra: 10 AI ideas for the team <span class="min">not P2A</span></summary><div class="b">
-<p style="margin:4px 0 8px">Separate from P2A. All use tools we already have (Copilot, Rovo). No member data goes to outside AI. <b>Bold rows = the three to pitch.</b></p>
-<div class="wrap"><table>
-<tr><th>#</th><th>Idea</th><th>Value</th><th>Effort</th></tr>
-<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Quick wins: Copilot and Rovo, no build</td></tr>
-<tr class="pick"><td>1</td><td><b>Copilot thread summary before replying: issue, what was sent, what is missing</b></td><td>Less reading on long threads</td><td>Low</td></tr>
-<tr><td>2</td><td>Copilot tone and clarity check on replies (calm, plain language, nothing missed)</td><td>Fewer complaints and follow-ups</td><td>Low</td></tr>
-<tr><td>3</td><td>Copilot translation of member emails and replies in other languages</td><td>No waiting for a colleague who speaks it</td><td>Low</td></tr>
-<tr><td>4</td><td>Rovo answers policy questions from Confluence</td><td>Fewer "ask a lead" moments</td><td>Low</td></tr>
-<tr class="pick"><td>5</td><td><b>Weekly contact-reason report from Copilot (counts only)</b></td><td>See where team time goes, plan staffing</td><td>Low</td></tr>
-<tr><td>6</td><td>Copilot recaps team meetings and huddles with action items</td><td>Nobody loses decisions or tasks</td><td>Low</td></tr>
-<tr><td colspan="4" style="color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Bigger bets: need time or sign-off</td></tr>
-<tr><td>7</td><td>Rovo Confluence health check: stale, duplicate or conflicting pages</td><td>One source of truth that stays true</td><td>Low to medium</td></tr>
-<tr class="pick"><td>8</td><td><b>Help-centre and FAQ updates drafted from the top repeated questions</b></td><td>Fewer contacts in the first place</td><td>Medium</td></tr>
-<tr><td>9</td><td>Early warning: Copilot flags long or frustrated threads for a lead to review</td><td>Catch escalations before they become complaints</td><td>Medium</td></tr>
-<tr><td>10</td><td>AI "member" role-play for training new agents on made-up cases</td><td>Faster onboarding, no risk</td><td>Medium</td></tr>
-</table></div>
 </div></details>
 
 <details><summary>Talking points by audience</summary><div class="b">
