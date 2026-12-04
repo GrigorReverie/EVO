@@ -6,7 +6,7 @@ Snapshot: branch `demo-2026-12-03` (commit b7c5076).
 
 ## Do not change these paths
 - `index.html` (home page)
-- `EVO-Demo/` (Demo Hub)
+- `EVO-Demo/` (Demo Hub): UNFROZEN by Grigor 2026-12-03 for take-home edits; the as-presented copy stays on branch `demo-2026-12-03`
 - `EVO-P2A-Cards/` (P2A Cards 2.2)
 - `EVO-Cards-SOP-Builder/` (Cards SOP Builder 5.0)
 - `EVO-Assets-Tracker/` (Assets Tracker 1.3)
